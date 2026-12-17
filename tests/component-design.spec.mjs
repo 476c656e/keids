@@ -33,7 +33,7 @@ test('all eight guides include working examples, usage and code', async ({ page 
 });
 
 test('component examples switch between the public browser module and the local package', async ({ page }) => {
-  const base = 'https://keids.keikei.dev/v1/';
+  const base = 'https://design.keikei.dev/v1/';
   const example = page.getByRole('region', { name: '코드 예제', exact: true });
   const source = example.locator('pre[aria-label="TypeScript 예제 코드"]');
   const types = example.getByRole('link', { name: 'keids.d.ts', exact: true });

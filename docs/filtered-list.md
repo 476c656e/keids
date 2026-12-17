@@ -29,5 +29,5 @@ KEIDS의 첫 화면 패턴이다. 사용자가 조건을 바꿔 항목을 찾는
 
 ## 적용 예
 
-- [컴포넌트 카탈로그](https://keids.keikei.dev/#/components)에서 분류를 바꾸고 **전체**로 돌아오는 흐름을 확인할 수 있다.
-- [거래내역 필터](https://keids.keikei.dev/#/lab/transactions)에서 임시 조건의 확정·취소와 0건 복구를 확인할 수 있다.
+- [컴포넌트 카탈로그](https://design.keikei.dev/#/components)에서 분류를 바꾸고 **전체**로 돌아오는 흐름을 확인할 수 있다.
+- [거래내역 필터](https://design.keikei.dev/#/lab/transactions)에서 임시 조건의 확정·취소와 0건 복구를 확인할 수 있다.
