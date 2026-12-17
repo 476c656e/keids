@@ -4,7 +4,7 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "description": "KEIDS TypeScript DOM 컴포넌트, 디자인 토큰과 Vite 가이드",
+  "description": "KEIDS TypeScript DOM 컴포넌트와 디자인 토큰",
   "exports": {
     ".": {
       "types": "./dist-lib/keids/index.d.ts",
@@ -20,13 +20,12 @@
     }
   },
   "files": [
-    "dist-lib",
-    "docs",
-    "public/images/keids-materials.webp"
+    "dist-lib"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && npm run build:lib && node scripts/build-browser.mjs",
+    "build": "tsc --noEmit && vite build && npm run build:lib && node scripts/build-browser.mjs && npm run docs:build",
+    "docs:build": "vitepress build docs",
     "build:lib": "vite build --config vite.library.config.ts && tsc -p tsconfig.lib.json",
     "preview": "vite preview",
     "test": "playwright test"
@@ -46,13 +45,17 @@
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
     "@playwright/test": "1.63.0",
+    "@types/markdown-it": "14.2.0",
     "@types/node": "24.13.1",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "lucide": "1.59.0",
+    "markdown-it": "14.3.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "7.0.2",
-    "vite": "8.3.4"
+    "vite": "8.3.4",
+    "vitepress": "1.6.4",
+    "vue": "3.5.47"
   }
 }

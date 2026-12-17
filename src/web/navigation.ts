@@ -1,4 +1,4 @@
-import type { IconName } from './elements';
+import type { IconName } from './elements.ts';
 
 export interface GuideLink {
   path: string;
@@ -49,4 +49,11 @@ export const transactionLab: GuideLink = {
 };
 export const navigation = [overview, principles, ...foundations, catalog, ...componentLinks.map(item => item.link), filteredListPattern, profile, transactionLab];
 export const groups = ['시작하기', '파운데이션', '컴포넌트', '화면 패턴', '패턴 예제', '실험실'];
+export const siteMenu = [
+  ['Design System', `/#${overview.path}`],
+  ['Components', `/#${catalog.path}`],
+  ['Docs', '/docs/'],
+  ['Lab', `/#${transactionLab.path}`],
+  ['GitHub', 'https://github.com/476c656e/keids'],
+] as const;
 export const foundationDescriptions = ['브랜드 팔레트와 의미별 색상', '글자 크기와 정보의 위계', '여백의 단위와 모서리 규칙'];

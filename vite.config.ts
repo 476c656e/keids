@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
+import { componentGuidePlugin } from './scripts/component-guide.ts';
+import { filteredListPlugin } from './scripts/filtered-list.ts';
+import { docsServer } from './scripts/docs-server.ts';
 
 const template = new URL('./index.html', import.meta.url);
 const launchBlock = /<!-- guide-entry -->[\s\S]*?<!-- \/guide-entry -->/;
@@ -42,7 +45,7 @@ export default defineConfig({
   base: './',
   server: { host: '127.0.0.1', port: 5173, strictPort: true },
   preview: { host: '127.0.0.1', port: 4186 },
-  plugins: [guideHtml],
+  plugins: [guideHtml, componentGuidePlugin(), filteredListPlugin(), docsServer()],
   build: {
     license: { fileName: 'third-party-licenses.txt' },
     modulePreload: false,

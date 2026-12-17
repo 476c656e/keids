@@ -6,6 +6,8 @@ import type { BadgeTone } from '../dom';
 import { el, icon } from './elements';
 import type { ComponentId } from './navigation';
 
+let previewId = 0;
+
 export function renderComponentExample(id: ComponentId, signal: AbortSignal): HTMLElement {
   return examples[id](signal);
 }
@@ -97,7 +99,7 @@ function listRowExample(signal: AbortSignal) {
   });
   const card = createCard(email, notifications);
   card.classList.add('kg-row-demo');
-  card.id = 'component-list-row-width';
+  card.id = `component-list-row-width-${++previewId}`;
 
   const widthToggle = createButton({ label: '좁은 폭', variant: 'secondary', size: 'sm' });
   widthToggle.setAttribute('aria-controls', card.id);
@@ -133,7 +135,7 @@ function badgeExample(signal: AbortSignal) {
 
 function cardExample(signal: AbortSignal) {
   const details = el('p', 'kg-card-details', '프로필에는 표시 이름과 프로필 이미지가 공개돼요.');
-  details.id = 'component-card-details';
+  details.id = `component-card-details-${++previewId}`;
   details.hidden = true;
 
   const toggle = createButton({ label: '세부 정보 보기', variant: 'secondary', size: 'sm' });

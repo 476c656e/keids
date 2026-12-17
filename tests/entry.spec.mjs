@@ -103,7 +103,7 @@ test('the source file keeps its URL while loading the Vite build, which also ope
   await main.getByRole('button', { name: '추가', exact: true }).click();
   await expect(main.getByRole('button', { name: '추가됨', exact: true })).toBeVisible();
 
-  const patternSource = await readFile(join(projectRoot, 'docs', 'filtered-list.md'), 'utf8');
+  const patternSource = await readFile(join(projectRoot, 'docs', 'design-system', 'patterns', 'filtered-list.md'), 'utf8');
   for (const entry of [isolatedSource.source, builtEntry]) {
     await page.goto(new URL('#/patterns/filtered-list', entry).href);
     const [download] = await Promise.all([

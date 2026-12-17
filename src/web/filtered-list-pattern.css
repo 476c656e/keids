@@ -47,6 +47,10 @@
   margin-block-start: var(--k-space-2);
 }
 
+.kf-section > p + dl {
+  margin-block-start: var(--k-space-3);
+}
+
 .kf-comparison,
 .kf-layout {
   display: grid;
@@ -92,8 +96,15 @@
   font-weight: 700;
 }
 
+.kf-section a {
+  color: var(--k-accent);
+}
+
 .kf-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--k-control-sm);
+  scroll-margin-block: var(--k-space-3);
   max-inline-size: 100%;
   margin-block-start: var(--k-space-2);
   color: var(--k-accent);
@@ -108,6 +119,10 @@
 
 .kf-download {
   margin-block-start: var(--k-space-3);
+}
+
+.kf-comparison p > .kf-link:only-child {
+  margin-block-start: 0;
 }
 
 @container filtered-list-guide (min-width: 38rem) {

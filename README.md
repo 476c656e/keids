@@ -1,6 +1,6 @@
 # KEIDS · Kei Design System
 
-KEIDS v0.1은 `#212225`를 브랜드 기준색으로 쓰는 한국어 웹 디자인 시스템입니다. 웹 가이드는 순수 TypeScript로 DOM을 만들고 Vite로 실행·빌드합니다. 카탈로그의 8개 컴포넌트를 조작하거나, 상세 화면에서 복사 가능한 예제와 사용법을 확인할 수 있습니다. [KEIDS 웹 가이드](https://design.keikei.dev/) · [v0.1 설계안](docs/KEIDS-v0.1.md)
+KEIDS는 `#212225`를 브랜드 기준색으로 쓰는 한국어 웹 디자인 시스템입니다. TypeScript 가이드에서 컴포넌트 8종을 조작하고, VitePress 문서에서 설계 기준과 기술 노트를 읽을 수 있습니다. [웹 가이드](https://design.keikei.dev/) · [KEIDS Docs](https://design.keikei.dev/docs/) · [v0.1 설계안](https://design.keikei.dev/docs/projects/keids/KEIDS-v0.1)
 
 ## 가이드 실행
 
@@ -11,13 +11,23 @@ npm ci
 npm run dev
 ~~~
 
-개발 서버의 기본 주소는 [KEIDS 로컬 가이드](http://127.0.0.1:5173/)입니다. 소스를 바꾸면 이 화면에 반영됩니다.
+개발 서버 하나에서 [로컬 가이드](http://127.0.0.1:5173/)와 [로컬 문서](http://127.0.0.1:5173/docs/)를 확인합니다.
 
-첫 화면 패턴 **필터가 있는 목록**은 카탈로그와 거래내역을 예로 들어 즉시 반영과 확인 후 반영의 기준, 취소 시 복귀, 0건일 때의 초기화를 정의합니다. [화면 패턴 가이드](https://design.keikei.dev/#/patterns/filtered-list) · [Markdown 명세](docs/filtered-list.md)
+첫 화면 패턴 **필터가 있는 목록**은 카탈로그와 거래내역을 예로 들어 즉시 반영과 확인 후 반영의 기준, 취소 시 복귀, 0건일 때의 초기화를 정의합니다. [화면 패턴 가이드](https://design.keikei.dev/#/patterns/filtered-list) · [Markdown 명세](https://design.keikei.dev/docs/design-system/patterns/filtered-list)
 
 **실험실 · 거래내역 필터**에서는 거래 종류를 전환하거나 시트에서 월과 정렬을 정한 뒤 결과를 확인해 보세요. [거래내역 필터 실험 열기](https://design.keikei.dev/#/lab/transactions)
 
 브라우저에서 파일로 보려면 `npm run build` 후 프로젝트의 `index.html`을 엽니다. 이 파일은 `dist/`에서 최근에 빌드한 JavaScript와 CSS를 불러옵니다. 다른 위치로 옮길 때는 `dist/` 폴더 전체를 복사한 뒤 그 안의 `index.html`을 여세요. 두 방식 모두 개발 서버를 종료한 상태에서 사용할 수 있습니다.
+
+## Markdown 문서 작성
+
+주제에 맞는 디렉터리에 `.md` 파일과 `# 제목`을 추가하세요. 문서 경로가 공개 URL이 되고, 빌드 시 제목과 본문이 메뉴와 검색에 반영됩니다. 예를 들어 `docs/engineering/rust/ownership.md`는 [Rust의 소유권과 빌림](https://design.keikei.dev/docs/engineering/rust/ownership)으로 열립니다.
+
+- `docs/design-system/`에는 설계 원칙과 기초 규칙, 컴포넌트와 화면 패턴을 둡니다. 컴포넌트 8종과 필터 패턴은 가이드와 문서가 Markdown 한 파일을 공유합니다.
+- `docs/engineering/`에는 개발 방법을, `docs/projects/`에는 프로젝트별 설계와 변경 이력을 둡니다.
+- `docs/public/images/`에는 문서 이미지를 보관합니다. 미리보기는 Markdown에 `<ComponentPreview name="button" />`을 넣어 기존 DOM 예제를 사용합니다.
+
+문서만 빌드하려면 `npm run docs:build`를 실행합니다. [작성 예제와 검증 방법](https://design.keikei.dev/docs/projects/keids/writing)
 
 ## 다른 TypeScript + Vite 앱에서 사용
 
@@ -81,7 +91,7 @@ npm test
 npm run preview -- --port 4186
 ~~~
 
-- `dist/`에는 정적 가이드가, `dist/v1/`에는 외부 앱용 `styles.css`, `dom.js`, `keids.d.ts`가 생성됩니다. `main`에 push하면 GitHub Actions가 함께 배포합니다. `dist-lib/`에는 패키지용 DOM 및 React 진입점, 타입 선언, CSS가 생성됩니다.
+- `dist/`에는 정적 가이드가, `dist/docs/`에는 VitePress 문서가, `dist/v1/`에는 외부 앱용 `styles.css`, `dom.js`, `keids.d.ts`가 생성됩니다. `main`에 push하면 GitHub Actions가 함께 배포합니다. `npm pack`은 라이브러리용 `dist-lib/`와 패키지 메타데이터, README, 라이선스를 포함합니다.
 - 브라우저 검사는 설치된 Chrome 또는 Playwright Chromium을 사용합니다. Chromium 설치 명령은 `npx playwright install chromium`입니다. 별도 실행 파일은 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`로 지정합니다.
 - 테스트 서버는 루프백 포트 4197을 사용합니다. 개발 서버와 파일 직접 열기, 키보드, 검색, 테마, 입력 오류와 저장을 확인합니다. 프로필은 카드 너비에 따른 행 정렬, 정밀 포인터·터치별 컨트롤 크기와 스위치 클릭 영역을 검사합니다. 개요·프로필의 라이트와 다크 화면에는 axe 검사를 실행합니다.
 - 8종 카탈로그에서는 분류 필터, 배지와 구분선, 카드 푸터, 토스트를 닫고 다시 표시할 때의 키보드 초점, 좁은 화면의 배치를 확인합니다.

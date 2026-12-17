@@ -185,7 +185,7 @@ function hero() {
   title.id = 'overview-title';
   title.lang = 'en';
   const content = el('div', 'hero-content',
-    el('span', 'release-tag', marker, 'v0.1.0'),
+    el('span', 'release-tag', marker, 'v0.2'),
     title,
     el('p', '', '색과 글자, 컴포넌트의 사용 기준을 한곳에서 살펴보세요.'),
     guideLink(catalog.path, 'hero-link', '컴포넌트 탐색', icon('arrow-right', 16)),

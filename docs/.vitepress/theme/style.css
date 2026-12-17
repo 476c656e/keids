@@ -1,0 +1,328 @@
+:root, html.dark {
+  --vp-font-family-base: var(--k-font);
+  --vp-font-family-mono: var(--k-mono);
+  --vp-c-bg: color-mix(in srgb, var(--k-surface) 68%, var(--k-canvas));
+  --vp-c-bg-alt: color-mix(in srgb, var(--k-surface) 36%, var(--k-canvas));
+  --vp-c-bg-elv: var(--k-surface);
+  --vp-c-bg-soft: var(--k-subtle);
+  --vp-c-divider: color-mix(in srgb, var(--k-line) 76%, var(--k-surface));
+  --vp-c-gutter: var(--vp-c-divider);
+  --vp-c-text-1: var(--k-ink);
+  --vp-c-text-2: var(--k-muted);
+  --vp-c-text-3: var(--k-muted);
+  --vp-c-brand-1: var(--k-accent);
+  --vp-c-brand-2: var(--k-focus);
+  --vp-c-brand-3: var(--k-accent);
+  --vp-c-brand-soft: var(--k-accent-soft);
+  --vp-c-default-soft: var(--k-subtle);
+  --vp-code-color: var(--k-ink);
+  --vp-code-block-bg: var(--k-subtle);
+  --vp-sidebar-width: 264px;
+  --vp-nav-height: 65px;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  letter-spacing: -0.012em;
+}
+
+.VPNavBarTitle .title {
+  font: 700 28px/1 'Avenir Next', 'Helvetica Neue', var(--k-font);
+  letter-spacing: -0.06em;
+}
+
+.VPNavBarTitle .title::before {
+  content: '';
+  width: 34px;
+  height: 34px;
+  margin-inline-end: 8px;
+  background: url('../../../public/keids-mark.png') center / contain no-repeat;
+}
+
+@media (min-width: 768px) {
+  .VPNavBar .content-body .menu {
+    order: -1;
+    margin-inline: 24px auto;
+  }
+
+  .VPNavBar .content-body .search {
+    flex-grow: 0;
+    padding-inline: 8px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1100px) {
+  .VPNavBar .content-body .menu {
+    margin-inline-start: 10px;
+  }
+
+  .VPNavBar .docs-menu a {
+    padding-inline: 6px;
+  }
+}
+
+.docs-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.6vw, 12px);
+}
+
+.docs-menu a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--k-space-1);
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-muted);
+  font-size: var(--k-type-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.docs-menu a:hover, .docs-menu a[aria-current] {
+  color: var(--k-accent);
+  background: var(--k-accent-soft);
+}
+
+.docs-menu--mobile {
+  display: grid;
+  align-items: stretch;
+  gap: var(--k-space-1);
+}
+
+.docs-menu--mobile a {
+  justify-content: flex-start;
+  min-height: var(--k-control-md);
+  font-size: var(--k-type-label);
+}
+
+.VPSidebar .VPSidebarItem .text {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  line-height: 1.6;
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item .link .text {
+  font-weight: 700;
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  background-color: var(--k-accent-soft);
+  border-radius: var(--k-radius-sm);
+}
+
+.vp-doc :is(h1, h2, h3, p, li, th, td) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.vp-doc h1 {
+  font-size: clamp(2rem, 3.1vw, 2.625rem);
+  line-height: 1.23;
+  letter-spacing: -0.05em;
+}
+
+.vp-doc h2 {
+  letter-spacing: -0.035em;
+}
+
+.vp-doc :is(p, li) {
+  line-height: 1.8;
+}
+
+.vp-doc a {
+  text-underline-offset: 0.22em;
+}
+
+.vp-doc :is(a, button, input, select):focus-visible,
+.docs-menu a:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 3px;
+}
+
+.vp-doc th, .vp-doc td {
+  min-width: 7rem;
+  line-height: 1.65;
+}
+
+.vp-doc .kg-preview {
+  margin-block: 16px 10px;
+  min-width: 0;
+}
+
+.vp-doc .kg-preview :is(h3, p, input, button) {
+  margin: 0;
+}
+
+.vp-doc .kg-preview p {
+  line-height: 1.5;
+}
+
+.vp-doc .kg-preview :is(h3, label, button) {
+  letter-spacing: normal;
+}
+
+.vp-doc .kg-preview .k-field__input {
+  min-width: 0;
+}
+
+.vp-doc .preview-guide-link {
+  font-size: var(--k-type-label);
+}
+
+.docs-home .VPDoc .content-container {
+  max-width: 990px;
+}
+
+.docs-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--k-radius-lg);
+  background: linear-gradient(106deg, var(--k-brand), #3e3f43);
+  color: white;
+}
+
+.docs-cover::before {
+  position: absolute;
+  content: '';
+  inset: 0 0 0 auto;
+  width: 60%;
+  background: url('../../../public/images/keids-materials.webp') center right / cover no-repeat;
+  filter: grayscale(1) brightness(0.86);
+  mask-image: linear-gradient(90deg, transparent, black 50%);
+  z-index: -1;
+}
+
+.docs-cover h1 {
+  color: inherit;
+  font: 600 clamp(2.25rem, 4.3vw, 3.75rem)/1.05 'Avenir Next', 'Helvetica Neue', var(--k-font);
+  letter-spacing: -0.055em;
+}
+
+.docs-cover p {
+  width: min(58%, 25rem);
+  text-wrap: balance;
+  line-height: 1.65;
+  color: #e3e4e8;
+  font-size: var(--k-type-label);
+}
+
+.docs-cover p:last-child {
+  margin: 22px 0 0;
+  width: fit-content;
+}
+
+.docs-cover p a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-radius: var(--k-radius-sm);
+  background: #f6f6f7;
+  color: var(--k-brand);
+  text-decoration: none;
+  font-size: var(--k-type-caption);
+  font-weight: 700;
+}
+
+.docs-cover p a::after, .docs-topics a::after {
+  content: '→';
+}
+
+.docs-cover p a:hover {
+  color: var(--k-brand);
+  background: white;
+}
+
+.docs-cover a:focus-visible {
+  outline-color: white;
+}
+
+.docs-home .vp-doc h2 {
+  margin: 32px 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.docs-topics ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-topics li, .docs-topics li + li {
+  position: relative;
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--k-surface);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--k-radius-md);
+  color: var(--k-muted);
+  font-size: var(--k-type-label);
+  line-height: 1.65;
+}
+
+.docs-topics a {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: var(--k-type-body);
+  text-decoration: none;
+  color: var(--k-ink);
+}
+
+.docs-topics a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.docs-topics li:is(:hover, :focus-within) {
+  border-color: var(--k-control-line);
+}
+
+.docs-home .vp-doc table {
+  width: 100%;
+  display: table;
+}
+
+@media (max-width: 680px) {
+  .docs-topics ul {
+    grid-template-columns: 1fr;
+  }
+  .docs-cover::before {
+    width: 55%;
+    background-position: 90% center;
+    opacity: 0.22;
+  }
+  .docs-cover p {
+    width: 90%;
+  }
+  .docs-home .vp-doc td, .docs-home .vp-doc th {
+    min-width: 0;
+    padding: 10px 8px;
+  }
+  .docs-home .vp-doc td:first-child {
+    width: 6.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .docs-cover::before {
+    display: none;
+  }
+  .docs-menu a[aria-current], .VPSidebar .VPSidebarItem.is-active > .item {
+    outline: 1px solid Highlight;
+  }
+}

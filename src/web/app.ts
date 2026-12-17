@@ -3,7 +3,7 @@ import { el, icon } from './elements';
 import type { IconName } from './elements';
 import { renderFoundation, renderPrinciples } from './foundations';
 import { renderFilteredListPattern } from './filtered-list-pattern';
-import { catalog, componentLinks, filteredListPattern, foundations, groups, navigation, overview, principles, profile, transactionLab } from './navigation';
+import { catalog, componentLinks, filteredListPattern, foundations, groups, navigation, overview, principles, profile, siteMenu, transactionLab } from './navigation';
 import { renderCatalog, renderOverview } from './overview';
 import { renderProfile } from './profile';
 import { createSearch } from './search';
@@ -31,6 +31,20 @@ function makeNavigation() {
       section.append(link);
     }
     nav.append(section);
+  }
+  return nav;
+}
+
+function makeSiteNavigation(className: string) {
+  const nav = el('nav', `site-navigation ${className}`);
+  nav.setAttribute('aria-label', '사이트 메뉴');
+  for (const [label, href] of siteMenu) {
+    const link = el('a', '', label);
+    link.href = href.replace(/^\/#/, '#');
+    if (label === 'Docs' && location.protocol === 'file:') link.href = 'https://design.keikei.dev/docs/';
+    link.lang = 'en';
+    if (label === 'GitHub') link.append(icon('arrow-up-right', 13));
+    nav.append(link);
   }
   return nav;
 }
@@ -92,6 +106,9 @@ export function mountGuide(root: HTMLElement) {
   };
   const sideNav = makeNavigation();
   const drawerNav = makeNavigation();
+  const topSiteNav = makeSiteNavigation('site-navigation--topbar');
+  const drawerSiteNav = makeSiteNavigation('site-navigation--drawer');
+  const drawerLinks = el('div', 'drawer-links', drawerSiteNav, drawerNav);
 
   function applyTheme() {
     document.documentElement.dataset.theme = theme === 'system' ? media.matches ? 'dark' : 'light' : theme;
@@ -105,7 +122,7 @@ export function mountGuide(root: HTMLElement) {
     applyTheme();
   }
   const side = el('aside', 'sidebar', el('div', 'brand-row', wordmark()), sideNav, makeThemeControl(setTheme));
-  drawer.append(el('div', 'drawer-body', el('div', 'brand-row', wordmark(), closeDrawer), drawerNav, makeThemeControl(setTheme)));
+  drawer.append(el('div', 'drawer-body', el('div', 'brand-row', wordmark(), closeDrawer), drawerLinks, makeThemeControl(setTheme)));
   const drawerTrigger = iconButton('내비게이션 열기', 'menu', 'drawer-trigger');
   drawerTrigger.onclick = () => drawer.showModal();
   const groupLabel = el('span', 'crumb-group');
@@ -119,7 +136,8 @@ export function mountGuide(root: HTMLElement) {
   searchButton.setAttribute('aria-label', '가이드 검색');
   searchButton.setAttribute('aria-keyshortcuts', 'Meta+K Control+K');
   searchButton.onclick = search.open;
-  studio.append(skip, side, el('div', 'studio-body', el('header', 'topbar', crumb, searchButton), main), search.dialog, drawer);
+  const topbar = el('header', 'topbar', topSiteNav, el('div', 'guide-tools', crumb, searchButton));
+  studio.append(skip, side, el('div', 'studio-body', topbar, main), search.dialog, drawer);
   root.replaceChildren(studio);
   applyTheme();
   media.addEventListener('change', applyTheme, { signal });
@@ -145,17 +163,29 @@ export function mountGuide(root: HTMLElement) {
     document.title = label + ' · KEIDS Design System';
     groupLabel.textContent = active?.group ?? '가이드';
     pageLabel.textContent = label;
-    for (const nav of [sideNav, drawerNav]) {
+    let sitePath = overview.path;
+    if (active === catalog || component) sitePath = catalog.path;
+    if (active === transactionLab) sitePath = transactionLab.path;
+    for (const nav of [topSiteNav, drawerSiteNav]) {
+      for (const link of nav.querySelectorAll('a')) {
+        if (active && link.hash === `#${sitePath}`) {
+          link.setAttribute('aria-current', sitePath === path ? 'page' : 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    }
+    for (const [nav, scrollArea] of [[sideNav, sideNav], [drawerNav, drawerLinks]]) {
       for (const link of nav.querySelectorAll('a')) {
         if (link.hash === '#' + path) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       }
       const selected = nav.querySelector<HTMLElement>('[aria-current="page"]');
-      if (nav.clientHeight && selected) {
+      if (scrollArea.clientHeight && selected) {
         const item = selected.getBoundingClientRect();
-        const box = nav.getBoundingClientRect();
-        if (item.top < box.top) nav.scrollTop -= box.top - item.top;
-        else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+        const box = scrollArea.getBoundingClientRect();
+        if (item.top < box.top) scrollArea.scrollTop -= box.top - item.top;
+        else if (item.bottom > box.bottom) scrollArea.scrollTop += item.bottom - box.bottom;
       }
     }
     let page: HTMLElement;
