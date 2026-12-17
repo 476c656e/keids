@@ -6,7 +6,9 @@ import { componentIds } from '../../src/web/navigation';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sections = [
   { name: 'design-system', text: '디자인 시스템', first: ['introduction', 'principles', 'color', 'typography', 'spacing'] },
-  { name: 'design-system/components', text: '컴포넌트', first: [...componentIds] },
+  { name: 'design-system/components', text: '컴포넌트', first: ['index', ...componentIds] },
+  { name: 'examples', text: '예제', first: ['profile'] },
+  { name: 'lab', text: '실험실', first: ['transactions'] },
   { name: 'engineering', text: '엔지니어링', first: ['vite', 'http-caching', 'ownership', 'github-pages'] },
   { name: 'projects', text: '프로젝트', first: ['architecture', 'changelog'] },
 ];
@@ -28,7 +30,9 @@ const groups = sections.map(({ name, text, first }) => {
     return { text: title, link: '/' + slug.replace(/\/index$/, '/'), order: order < 0 ? first.length : order };
   });
   items.sort((a, b) => a.order - b.order || a.text.localeCompare(b.text, 'ko'));
-  return { text, link: '/#' + name.split('/').at(-1), collapsed: name === 'design-system/components', items };
+  const link = '/#' + name.split('/').at(-1);
+  if (name === 'examples' || name === 'lab') return { text, link, items };
+  return { text, link, collapsed: name === 'design-system/components', items };
 });
 
 export const sidebar: DefaultTheme.SidebarItem[] = [{ text: '문서 홈', link: '/' }, ...groups];

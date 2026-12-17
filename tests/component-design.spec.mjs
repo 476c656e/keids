@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-const catalog = '/#/components';
+const componentBase = '/design-system/components';
+const catalog = componentBase + '/';
 const toastMessage = '변경 사항을 저장했어요.';
 const components = {
   button: 'Button', 'text-field': 'TextField', switch: 'Switch', checkbox: 'Checkbox',
@@ -20,16 +21,23 @@ function pseudoStyle(locator, pseudo, property) {
   return locator.evaluate((element, { pseudo, property }) => getComputedStyle(element, pseudo).getPropertyValue(property), { pseudo, property });
 }
 
-test('all eight guides include working examples, usage and code', async ({ page }) => {
+test('all eight component pages present the preview, usage and code, with a pattern link in the catalog', async ({ page }) => {
+  const main = page.getByRole('main');
   for (const component of Object.keys(components)) {
     await test.step(component, async () => {
-      await page.goto(`${catalog}/${component}`);
-      const main = page.getByRole('main');
-      for (const name of ['미리보기', '사용 가이드', '코드 예제']) {
-        await expect(main.getByRole('region', { name, exact: true })).toBeVisible();
-      }
+      await page.goto(`${componentBase}/${component}`);
+      await expect(main.locator('h2')).toHaveText([/^미리보기/, /^사용 가이드/, /^코드 예제/]);
+      await expect(main.getByRole('group', { name: /미리보기$/ })).toBeVisible();
+      await expect(main.getByRole('columnheader')).toHaveText(['상태', '설명']);
+      await expect(main.getByRole('region', { name: '코드 예제' })).toBeVisible();
     });
   }
+
+  await page.goto(catalog);
+  await expect(main.locator('a[download]')).toHaveCount(0);
+  await main.getByRole('link', { name: '필터가 있는 목록 패턴', exact: true }).click();
+  await expect(page).toHaveURL('/design-system/patterns/filtered-list');
+  await expect(main.getByRole('link', { name: '패턴 명세 내려받기' })).toBeVisible();
 });
 
 test('component examples switch between the public browser module and the local package', async ({ page }) => {
@@ -40,13 +48,14 @@ test('component examples switch between the public browser module and the local 
   await page.setViewportSize({ width: 320, height: 740 });
 
   for (const [id, name] of Object.entries(components)) {
-    await page.goto(`${catalog}/${id}`);
+    await page.goto(`${componentBase}/${id}`);
     await expect(example.getByRole('radio', { name: 'GitHub Pages' })).toBeChecked();
     await expect(types).toHaveAttribute('href', base + 'keids.d.ts');
     await expect(example.getByText(`<link rel="stylesheet" href="${base}styles.css">`, { exact: true })).toBeVisible();
     await expect(source).toContainText(`create${name}`);
     await expect(source).toContainText(`from '${base}dom.js'`);
     await expect(source).not.toContainText('keids/styles.css');
+    await expect(example.locator('pre code:visible')).toHaveCount(2);
     const remoteCode = await source.textContent();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
@@ -55,8 +64,33 @@ test('component examples switch between the public browser module and the local 
     await expect(source).toContainText("import 'keids/styles.css'");
     await expect(source).toContainText("from 'keids/dom'");
     await expect(source).not.toContainText(base);
+    await expect(example.locator('pre code:visible')).toHaveCount(1);
     await example.getByRole('radio', { name: 'GitHub Pages' }).check();
     await expect(source).toHaveText(remoteCode);
+  }
+});
+
+test('the detail preview density and copy use the current VitePress example', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(`${componentBase}/button`);
+
+  const preview = page.getByRole('group', { name: '버튼 미리보기' });
+  const density = page.getByRole('button', { name: '컴팩트 밀도' });
+  const action = preview.getByRole('button', { name: '보조 버튼' });
+  await expect(density).toHaveAttribute('aria-pressed', 'true');
+  await expect(action).toHaveCSS('min-height', '36px');
+  await density.press('Space');
+  await expect(density).toHaveAttribute('aria-pressed', 'false');
+  await expect(action).toHaveCSS('min-height', '44px');
+
+  const example = page.getByRole('region', { name: '코드 예제' });
+  const source = example.locator('pre[aria-label="TypeScript 예제 코드"]');
+  for (const mode of ['GitHub Pages', '로컬 패키지']) {
+    await example.getByRole('radio', { name: mode }).check();
+    await example.getByRole('button', { name: '코드 복사' }).click();
+    await expect(example.getByRole('button', { name: '복사 완료' })).toBeFocused();
+    await expect(example.getByRole('status')).toHaveText('코드를 클립보드에 복사했어요.');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await source.textContent());
   }
 });
 

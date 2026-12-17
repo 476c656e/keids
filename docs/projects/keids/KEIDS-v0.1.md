@@ -1,5 +1,7 @@
 # KEIDS v0.1 설계안
 
+v0.1 당시 웹 가이드의 화면과 구현 결정을 기록한 문서입니다. 현재 문서·배포 구조는 [KEIDS 아키텍처](architecture.md)에서 확인할 수 있습니다.
+
 KEIDS의 첫 적용처는 한국어 반응형 웹 제품이다. 이번 버전의 대표 과업은 사용자가 자신의 표시 이름과 알림 설정을 고치고 저장 결과를 확인하는 것이다. 디자이너는 화면에서 역할과 상태를 확인하고, 개발자는 같은 토큰과 TypeScript DOM 컴포넌트를 가져다 쓴다. 웹 가이드는 Vite로 개발하고 빌드한다.
 
 ![KEIDS 가이드의 개요, 파운데이션과 기본 컴포넌트](/images/guide-preview.webp)
@@ -82,7 +84,7 @@ KEIDS의 첫 적용처는 한국어 반응형 웹 제품이다. 이번 버전의
 
 ## 실험실 · 거래내역 필터
 
-거래 종류를 고르고 조회 조건을 바꾸는 짧은 흐름으로 세 가지 부품을 시험한다. 화면 위치와 확정 방식은 KEIDS의 웹 설계이고, 데이터는 2026년 10~12월의 가상 내역 6건이다. 시범 부품의 소스는 `src/lab/controls.ts`와 `src/lab/controls.css`에 있다. [거래내역 필터 열기](https://design.keikei.dev/#/lab/transactions)
+거래 종류를 고르고 조회 조건을 바꾸는 짧은 흐름으로 세 가지 부품을 시험한다. 화면 위치와 확정 방식은 KEIDS의 웹 설계이고, 데이터는 2026년 10~12월의 가상 내역 6건이다. 시범 부품의 소스는 `src/lab/controls.ts`와 `src/lab/controls.css`에 있다. [거래내역 필터 열기](../../lab/transactions.md)
 
 ![거래내역에서 11월과 오래된순을 선택했을 때의 조회 조건 시트](/images/transaction-lab.webp)
 
@@ -92,7 +94,7 @@ KEIDS의 첫 적용처는 한국어 반응형 웹 제품이다. 이번 버전의
 
 ## 표지 이미지
 
-가이드의 [표지 원본](https://design.keikei.dev/images/keids-materials.webp)은 내장 ImageGen으로 생성한 1774 × 887 WebP다. 개요 화면에서는 원본의 질감과 실루엣을 흑연색 배경에 맞게 CSS로 무채색 처리한다.
+가이드의 [표지 원본](/images/keids-materials.webp)은 내장 ImageGen으로 생성한 1774 × 887 WebP다. 당시 개요 화면에서는 원본의 질감과 실루엣을 흑연색 배경에 맞게 CSS로 무채색 처리했다.
 
 <details>
 <summary>생성 프롬프트 원문</summary>

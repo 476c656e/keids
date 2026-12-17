@@ -1,13 +1,8 @@
-import { copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { build } from 'vite';
 
-const route = '/#/lab/transactions';
-const projectRoot = fileURLToPath(new URL('..', import.meta.url));
+const route = '/lab/transactions';
+const patternRoute = '/design-system/patterns/filtered-list';
 const transactions = ['동네 서점', '모임 정산', '원두 구독', '도서 환불', '주말 마켓', '전시 관람'];
 const transactionName = new RegExp(`^(?:${transactions.join('|')})$`);
 
@@ -16,7 +11,16 @@ function results(page) {
 }
 
 function labHeading(page) {
-  return page.getByRole('heading', { name: '거래내역 필터', exact: true, level: 1 });
+  return page.getByRole('heading', { name: /^거래내역 필터/, level: 1 });
+}
+
+async function openLabFromPattern(page) {
+  await page.goto(patternRoute);
+  const entry = page.getByRole('main').getByRole('link', { name: '거래내역 필터 예제 열기', exact: true });
+  await expect(entry).toHaveJSProperty('href', new URL(route, page.url()).href);
+  await entry.click();
+  await expect(page).toHaveURL(route);
+  await expect(labHeading(page)).toBeVisible();
 }
 
 function radio(group, name) {
@@ -55,12 +59,7 @@ async function clickBackdrop(page, dialog) {
 }
 
 test('the transaction kind is a native radio group with immediate keyboard filtering', async ({ page }) => {
-  await page.goto('/#/');
-  const entry = page.getByRole('main').getByRole('link', { name: /^거래내역 필터 실험/ });
-  await expect(entry).toHaveAttribute('href', '#/lab/transactions');
-  await entry.click();
-  await expect(page).toHaveURL(route);
-  await expect(labHeading(page)).toBeVisible();
+  await openLabFromPattern(page);
   const kind = radioGroup(page, '거래 종류');
   const all = radio(kind, '전체');
   const income = radio(kind, '입금');
@@ -157,10 +156,9 @@ test('only applying the sheet commits month and sort; every dismissal discards t
 });
 
 test('one modal owns focus and browser history restores a fresh transaction lab', async ({ page }) => {
-  await page.goto('/#/');
-  const main = page.getByRole('main');
-  await main.getByRole('link', { name: /^거래내역 필터 실험/ }).click();
-  await expect(page).toHaveURL(route);
+  const runtimeErrors = [];
+  page.on('pageerror', error => runtimeErrors.push(error.message));
+  await openLabFromPattern(page);
   const kind = radioGroup(page, '거래 종류');
   await radio(kind, '입금').check();
   await expect(results(page)).toHaveText(['모임 정산', '도서 환불']);
@@ -169,26 +167,29 @@ test('one modal owns focus and browser history restores a fresh transaction lab'
   await radio(radioGroup(dialog, '조회 월'), '11월').check();
   await expect(action(dialog, '1건 보기')).toBeVisible();
   await expect(page.locator('html')).toHaveCSS('overflow-y', 'hidden');
-  await page.keyboard.press('ControlOrMeta+k');
-  await expect(dialog).toBeVisible();
-  await expect(page.getByRole('dialog', { name: '가이드 검색', exact: true })).toBeHidden();
+  for (const key of ['ControlOrMeta+k', '/']) {
+    await page.keyboard.press(key);
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('.VPLocalSearchBox')).toHaveCount(0);
+  }
   const modals = page.locator('dialog:modal');
   await expect(modals).toHaveCount(1);
   await expect(modals).toHaveAttribute('aria-label', '조회 조건');
   await expect(action(dialog, '1건 보기')).toBeVisible();
 
   await page.goBack();
-  await expect(page).toHaveURL('/#/');
-  await expect(main.getByRole('heading', { name: 'KEIDS Design System', level: 1 })).toBeVisible();
+  await expect(page).toHaveURL(patternRoute);
+  await expect(page.getByRole('main').getByRole('heading', { name: '필터가 있는 목록', level: 1 })).toBeVisible();
+  await expect(page.getByRole('main')).toBeFocused();
   await expect(page.locator('dialog').filter({ hasText: '조회 조건' })).toHaveCount(0);
   await expect(modals).toHaveCount(0);
   await expect(page.locator('html')).not.toHaveCSS('overflow-y', 'hidden');
   await expect(page.locator('body')).not.toHaveCSS('overflow-y', 'hidden');
-  await expect(main).toBeFocused();
 
   await page.goForward();
   await expect(page).toHaveURL(route);
   await expect(labHeading(page)).toBeVisible();
+  expect(runtimeErrors).toEqual([]);
   await expect(dialog).toBeHidden();
   await expect(modals).toHaveCount(0);
   await expect(radio(kind, '전체')).toBeChecked();
@@ -225,45 +226,6 @@ test('the 320px bottom sheet keeps its CTA visible and the empty state restores 
   await expect(results(page)).toHaveText(transactions);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
     .toBeLessThanOrEqual(1);
-});
-
-test('the transaction route remains interactive in source and dist file entries', async ({ page }) => {
-  const directory = await mkdtemp(join(tmpdir(), 'keids-transaction-lab-'));
-  try {
-    const source = join(directory, 'index.html');
-    const publicDir = join(directory, 'public');
-    const output = join(directory, 'dist');
-    await mkdir(publicDir);
-    await copyFile(join(projectRoot, 'index.html'), source);
-    await copyFile(join(projectRoot, 'public', 'keids-mark.png'), join(publicDir, 'keids-mark.png'));
-    await build({
-      root: projectRoot,
-      configFile: join(projectRoot, 'vite.config.ts'),
-      cacheDir: join(directory, 'cache'),
-      logLevel: 'silent',
-      build: { outDir: output, emptyOutDir: true },
-    });
-
-    const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
-    for (const entry of [source, join(output, 'index.html')]) {
-      await test.step(entry === source ? 'source HTML' : 'dist HTML', async () => {
-        const url = `${pathToFileURL(entry).href}?from=file#/lab/transactions`;
-        await page.goto(url);
-        await expect(page).toHaveURL(url);
-        await expect(labHeading(page)).toBeVisible();
-        await expect(results(page)).toHaveText(transactions);
-        const { dialog, trigger } = await openFilter(page);
-        await radio(radioGroup(dialog, '조회 월'), '12월').check();
-        await action(dialog, '3건 보기').click();
-        await expect(trigger).toBeFocused();
-        await expect(results(page)).toHaveText(transactions.slice(0, 3));
-      });
-    }
-    expect(errors).toEqual([]);
-  } finally {
-    await rm(directory, { recursive: true, force: true });
-  }
 });
 
 test('the transaction page and open sheet pass accessibility scans in both themes', async ({ page }) => {

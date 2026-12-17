@@ -4,7 +4,7 @@
 
 ## 미리보기
 
-<ComponentPreview name="text-field" />
+<ComponentPreview name="text-field" detail />
 
 ## 사용 가이드
 
@@ -17,6 +17,8 @@
 | 비활성 | disabled는 현재 입력할 수 없는 필드에만 사용해요. |
 
 ## 코드 예제
+
+<ComponentCode>
 
 ```ts
 import 'keids/styles.css';
@@ -39,5 +41,7 @@ export function createNameField() {
   return field.element;
 }
 ```
+
+</ComponentCode>
 
 [TypeScript + Vite에서 사용하기](../../engineering/frontend/vite.md)

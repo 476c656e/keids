@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const profileRoute = '/#/examples/profile';
+const profileRoute = '/examples/profile';
 const hintText = '프로필에 표시할 이름을 두 글자 이상 입력해 주세요.';
 
 function choiceParts(input) {
@@ -72,6 +72,7 @@ function mediaConditions(page) {
 test('desktop compact settings keep aligned rows and a full-sized switch hit area', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(profileRoute);
+  await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toHaveText(/^프로필 설정/);
   expect(await mediaConditions(page)).toEqual({ wide: true, fine: true, hover: true });
   const settings = profileControls(page);
   const container = densityScope(settings.input);
@@ -106,18 +107,15 @@ test('desktop compact settings keep aligned rows and a full-sized switch hit are
     await expectProfileSizes(settings, 44, 44, 24);
   });
 
-  for (const route of ['/#/', '/#/components']) {
-    await test.step(`compact switch preview on ${route}`, async () => {
-      await page.goto(route);
-      const control = page.getByRole('main').getByRole('switch', { name: '알림 받기' });
-      await expect(densityScope(control)).toHaveCount(1);
-      const mark = await bounds(choiceParts(control).mark);
-      expect({ width: mark.width, height: mark.height }).toEqual({ width: 40, height: 20 });
-    });
-  }
+  await page.goto('/design-system/components/switch');
+  const switchPreview = page.getByRole('group', { name: '스위치 미리보기' });
+  const switchControl = switchPreview.getByRole('switch', { name: '댓글 알림' });
+  await expect(densityScope(switchControl)).toHaveCount(1);
+  const switchMark = await bounds(choiceParts(switchControl).mark);
+  expect({ width: switchMark.width, height: switchMark.height }).toEqual({ width: 40, height: 20 });
 
-  await page.goto('/#/components/checkbox');
-  const preview = page.getByRole('region', { name: '미리보기' });
+  await page.goto('/design-system/components/checkbox');
+  const preview = page.getByRole('group', { name: '체크박스 미리보기' });
   const checkbox = preview.getByRole('checkbox', { name: '이메일 소식' });
   await expect(densityScope(checkbox)).toHaveCount(1);
   const mark = await bounds(choiceParts(checkbox).mark);

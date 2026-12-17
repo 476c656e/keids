@@ -1,34 +1,13 @@
-import guides from 'virtual:keids-component-guides';
 import { createButton, setButtonState } from '../dom';
 import { createSegmentedControl } from '../lab/controls';
-import { renderComponentExample } from './component-examples';
 import { distributionUrl } from './distribution.json';
 import { el, icon } from './elements';
 import type { ComponentId } from './navigation';
 
 const densityPreviews = new Set<ComponentId>(['button', 'text-field', 'switch', 'checkbox']);
 
-export function renderComponentPage(id: ComponentId, signal: AbortSignal): HTMLElement {
-  const { title, description, use, states, code } = guides[id];
-  const header = el('header', 'kg-page-header', el('h1', '', title), el('p', '', description));
-  const stage = el('div', 'kg-preview', renderComponentExample(id, signal));
-  stage.id = `component-${id}-stage`;
-  stage.dataset.kDensity = 'compact';
-  const preview = componentSection(`component-${id}-preview`, '미리보기', stage);
-  if (densityPreviews.has(id)) {
-    preview.classList.add('kg-preview-section--with-density');
-    preview.insertBefore(densityToggle(stage, signal), stage);
-  }
-  const stateList = el('dl', 'kg-states', ...states.map(([name, detail]) =>
-    el('div', 'kg-state', el('dt', '', name), el('dd', '', detail)),
-  ));
-  const usage = componentSection(`component-${id}-usage`, '사용 가이드',
-    el('p', 'kg-section-description', use), stateList,
-  );
-  return el('article', 'kg-page', header, preview, usage, codeExample(id, code, signal));
-}
-
-function densityToggle(stage: HTMLElement, signal: AbortSignal) {
+export function renderPreviewDensity(id: ComponentId, stage: HTMLElement, signal: AbortSignal) {
+  if (!densityPreviews.has(id)) return;
   const toggle = createButton({ label: '컴팩트 밀도', variant: 'ghost', size: 'sm' });
   toggle.classList.add('kg-preview-density');
   toggle.setAttribute('aria-controls', stage.id);
@@ -42,15 +21,7 @@ function densityToggle(stage: HTMLElement, signal: AbortSignal) {
   return toggle;
 }
 
-function componentSection(id: string, title: string, ...children: Node[]) {
-  const heading = el('h2', '', title);
-  heading.id = id;
-  const section = el('section', 'kg-section', heading, ...children);
-  section.setAttribute('aria-labelledby', id);
-  return section;
-}
-
-function codeExample(id: ComponentId, code: string, signal: AbortSignal) {
+export function renderCodeExample(code: string, signal: AbortSignal): HTMLElement {
   const sources = {
     pages: code.replace("import 'keids/styles.css';\n\n", '').replace("from 'keids/dom'", `from '${distributionUrl}dom.js'`),
     local: code,
@@ -121,7 +92,7 @@ function codeExample(id: ComponentId, code: string, signal: AbortSignal) {
   }, { signal });
 
   const codeHeader = el('div', 'kg-code-header', el('span', '', 'TypeScript'), copy);
-  return componentSection(`component-${id}-code`, '코드 예제',
+  return el('div', 'kg-code-example',
     distribution.element, setup, el('div', 'kg-code', codeHeader, pre), feedback,
   );
 }

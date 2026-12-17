@@ -4,7 +4,7 @@
 
 ## 미리보기
 
-<ComponentPreview name="switch" />
+<ComponentPreview name="switch" detail />
 
 ## 사용 가이드
 
@@ -17,6 +17,8 @@
 | 비활성 | 다른 설정이나 권한 때문에 현재 바꿀 수 없을 때 disabled를 사용해요. |
 
 ## 코드 예제
+
+<ComponentCode>
 
 ```ts
 import 'keids/styles.css';
@@ -34,5 +36,7 @@ export function commentNotifications(
   }).element;
 }
 ```
+
+</ComponentCode>
 
 [TypeScript + Vite에서 사용하기](../../engineering/frontend/vite.md)

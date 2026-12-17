@@ -4,7 +4,7 @@
 
 ## 미리보기
 
-<ComponentPreview name="checkbox" />
+<ComponentPreview name="checkbox" detail />
 
 ## 사용 가이드
 
@@ -17,6 +17,8 @@
 | 비활성 | 조건에 따라 선택할 수 없는 항목은 disabled로 표시해요. |
 
 ## 코드 예제
+
+<ComponentCode>
 
 ```ts
 import 'keids/styles.css';
@@ -36,5 +38,7 @@ export function createPreferences() {
   };
 }
 ```
+
+</ComponentCode>
 
 [TypeScript + Vite에서 사용하기](../../engineering/frontend/vite.md)

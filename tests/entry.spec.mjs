@@ -1,128 +1,92 @@
-import { copyFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { expect, test as base } from '@playwright/test';
-import { build } from 'vite';
+import { expect, test } from '@playwright/test';
+import { preview } from 'vite';
+import { build } from 'vitepress';
 
-const projectRoot = fileURLToPath(new URL('..', import.meta.url));
-const sourceMark = join(projectRoot, 'public', 'keids-mark.png');
-const test = base.extend({
-  isolatedSource: async ({}, use) => {
-    const directory = await mkdtemp(join(tmpdir(), 'keids-entry-'));
-    try {
-      const source = join(directory, 'index.html');
-      await copyFile(join(projectRoot, 'index.html'), source);
-      await mkdir(join(directory, 'public'));
-      await copyFile(sourceMark, join(directory, 'public', 'keids-mark.png'));
-      await use({ directory, source: pathToFileURL(source) });
-    } finally {
-      await rm(directory, { recursive: true, force: true });
-    }
-  },
-});
+const bookmarks = [
+  ['/#/', '/'],
+  ['/#/principles', '/design-system/principles'],
+  ['/#/foundations/color', '/design-system/foundations/color'],
+  ['/#/foundations/typography', '/design-system/foundations/typography'],
+  ['/#/foundations/spacing', '/design-system/foundations/spacing'],
+  ['/#/components', '/design-system/components/'],
+  ...['button', 'text-field', 'switch', 'checkbox', 'list-row', 'badge', 'card', 'toast']
+    .map(id => [`/#/components/${id}`, `/design-system/components/${id}`]),
+  ['/#/patterns/filtered-list', '/design-system/patterns/filtered-list'],
+  ['/#/examples/profile', '/examples/profile'],
+  ['/#/lab/transactions', '/lab/transactions'],
+];
 
-async function expectOverview(page) {
-  const main = page.getByRole('main');
-  await expect(page).toHaveTitle('개요 · KEIDS Design System');
-  await expect(main.getByRole('heading', { name: 'KEIDS Design System', level: 1 })).toBeVisible();
-  const hero = main.locator('img.hero-art');
-  await expect(hero).toBeVisible();
-  await expect(hero).toHaveCSS('position', 'absolute');
-  await expect.poll(() => hero.evaluate(image => image.naturalWidth)).toBe(1774);
-}
-
-async function expectLaunchInstructions(page, sourceFile, deepLink) {
-  const runtimeErrors = [];
-  page.on('pageerror', error => runtimeErrors.push(error.message));
-  const source = new URL(deepLink, sourceFile).href;
-  await page.goto(source);
-  await expect(page).toHaveURL(source);
-  const launcher = page.getByRole('main');
-  await expect(launcher.getByRole('heading', { name: 'KEIDS Design System', level: 1 })).toBeVisible();
-  await expect(launcher.getByText('npm run dev', { exact: true })).toBeVisible();
-  await expect(launcher.getByText('npm run build', { exact: true })).toBeVisible();
-  await expect(launcher.getByRole('link', { name: 'Vite 가이드 열기' }))
-    .toHaveAttribute('href', `http://127.0.0.1:5173/${deepLink}`);
-  expect(runtimeErrors).toEqual([]);
-}
-
-test('Vite development mounts the TypeScript guide without React requests', async ({ page }) => {
-  const scripts = new Set();
+test('the only home page is KEIDS Docs and uses the VitePress navigation', async ({ page }) => {
+  const scripts = [];
   page.on('request', request => {
-    if (request.resourceType() === 'script') scripts.add(new URL(request.url()).pathname);
+    if (request.resourceType() === 'script') scripts.push(new URL(request.url()).pathname);
   });
-
-  await page.goto('/#/');
-  const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { name: 'KEIDS Design System', level: 1 })).toBeVisible();
-  await expect(page.locator('script[type="module"][src="/src/main.ts"]')).toHaveCount(1);
-  await main.getByRole('link', { name: '컴포넌트 탐색' }).click();
-  await expect(main.getByRole('heading', { name: '컴포넌트', exact: true, level: 1 })).toBeVisible();
-
-  const reactModule = /(?:^|\/)(?:@react-refresh|lucide-react|react-dom|react)(?=$|[./_@-])/i;
-  expect(scripts.has('/src/main.ts')).toBe(true);
-  expect([...scripts].filter(path => reactModule.test(path))).toEqual([]);
+  await page.goto('/');
+  await expect(page.locator('main h1')).toContainText('KEIDS Docs');
+  await expect(page.getByRole('button', { name: '문서 검색' })).toBeVisible();
+  await expect(page.locator('.VPNavBarTitle a')).toHaveAttribute('href', '/');
+  await expect(page.locator('main a[href^="/#/"], main a[href^="/docs/"]')).toHaveCount(0);
+  expect(scripts).not.toContain('/src/main.ts');
+  expect(scripts.filter(path => /(?:^|\/)(?:react|react-dom)(?=$|[./_-])/i.test(path))).toEqual([]);
 });
 
-test('the source file keeps its URL while loading the Vite build, which also opens directly', async ({ page, isolatedSource }) => {
-  const output = join(isolatedSource.directory, 'dist');
-  await build({
-    root: projectRoot,
-    configFile: join(projectRoot, 'vite.config.ts'),
-    cacheDir: join(isolatedSource.directory, 'cache'),
-    logLevel: 'silent',
-    build: { outDir: output, emptyOutDir: true },
-  });
-
-  const runtimeErrors = [];
-  page.on('pageerror', error => runtimeErrors.push(error.message));
-  await page.emulateMedia({ colorScheme: 'light' });
-  const builtEntry = pathToFileURL(join(output, 'index.html'));
-  const query = '?origin=source%20checkout';
-  const sourceDeepLink = new URL(`${query}#/components/button`, isolatedSource.source).href;
-  await page.goto(sourceDeepLink);
-  await expect(page).toHaveTitle('버튼 · KEIDS Design System');
-  await expect(page).toHaveURL(sourceDeepLink);
-  const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { name: 'Button', level: 1 })).toBeVisible();
-  const preview = main.getByRole('region', { name: '미리보기' });
-  const save = preview.getByRole('button', { name: '변경사항 저장' });
-  await expect(save).toHaveCSS('min-height', '48px');
-  await save.click();
-  await expect(preview.getByRole('status')).toHaveText('예제 작업이 완료됐어요.');
-
-  await page.getByRole('link', { name: 'KEIDS 개요', exact: true }).click();
-  await expect(page).toHaveURL(new URL(`${query}#/`, isolatedSource.source).href);
-  await expectOverview(page);
-
-  const direct = new URL('?origin=direct#/', builtEntry).href;
-  await page.goto(direct);
-  await expect(page).toHaveURL(direct);
-  await expectOverview(page);
-  await main.getByRole('button', { name: '추가', exact: true }).click();
-  await expect(main.getByRole('button', { name: '추가됨', exact: true })).toBeVisible();
-
-  const patternSource = await readFile(join(projectRoot, 'docs', 'design-system', 'patterns', 'filtered-list.md'), 'utf8');
-  for (const entry of [isolatedSource.source, builtEntry]) {
-    await page.goto(new URL('#/patterns/filtered-list', entry).href);
-    const [download] = await Promise.all([
-      page.waitForEvent('download'),
-      main.getByRole('link', { name: '패턴 명세 내려받기' }).click(),
-    ]);
-    expect(download.suggestedFilename()).toBe('filtered-list.md');
-    expect(await readFile(await download.path(), 'utf8')).toBe(patternSource);
+test('old guide bookmarks reach the corresponding clean URLs', async ({ page }) => {
+  for (const [path, target] of bookmarks) {
+    await test.step(path, async () => {
+      await page.goto(path, { waitUntil: 'commit' });
+      await expect(page).toHaveURL(target);
+      await expect(page.locator('main h1')).toBeVisible();
+    });
   }
-  expect(runtimeErrors).toEqual([]);
 });
 
-test('the source file without a build shows launch instructions and a deep Vite link', async ({ page, isolatedSource }) => {
-  await expectLaunchInstructions(page, isolatedSource.source, '?origin=unbuilt#/foundations/color');
+test('old Docs paths preserve query strings and section fragments', async ({ page }) => {
+  await page.goto('/docs/');
+  await expect(page).toHaveURL('/');
+  await page.goto('/docs/design-system/components/button?source=docs#button');
+  await expect(page).toHaveURL('/design-system/components/button?source=docs#button');
+  await expect(page.locator('#button')).toBeVisible();
+  await page.goto('/#components');
+  await expect(page).toHaveURL('/#components');
+  await expect(page.locator('#components')).toBeVisible();
 });
 
-test('an isolated favicon in dist leaves the source launch instructions available', async ({ page, isolatedSource }) => {
-  const output = join(isolatedSource.directory, 'dist');
-  await mkdir(output);
-  await copyFile(sourceMark, join(output, 'keids-mark.png'));
-  await expectLaunchInstructions(page, isolatedSource.source, '?origin=stale-build#/foundations/color');
+test('the static site contains a single app, working compatibility links and real Markdown downloads', async ({ page }, testInfo) => {
+  const output = testInfo.outputPath('pages');
+  await build('docs', { outDir: output });
+  const home = await readFile(join(output, 'index.html'), 'utf8');
+  expect(home).toContain('KEIDS Docs');
+  expect(home).toContain('docs-cover');
+  expect(await readdir(join(output, 'assets'))).not.toContain('guide.js');
+  const redirect = await readFile(join(output, 'docs', 'index.html'), 'utf8');
+  expect(redirect).toContain('location.replace');
+  expect(redirect).not.toContain('id="app"');
+
+  const server = await preview({
+    configFile: false,
+    build: { outDir: output },
+    preview: { host: '127.0.0.1', port: 0 },
+  });
+  try {
+    const url = server.resolvedUrls.local[0];
+    await page.goto(url + 'docs/design-system/components/button?source=test#button');
+    await expect(page).toHaveURL(url + 'design-system/components/button?source=test#button');
+    await expect(page.getByRole('group', { name: '버튼 미리보기' })).toBeVisible();
+    await page.goto(url + '#/patterns/filtered-list');
+    await expect(page).toHaveURL(url + 'design-system/patterns/filtered-list');
+    await page.reload();
+    const [file] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', { name: '패턴 명세 내려받기' }).click(),
+    ]);
+    expect(file.suggestedFilename()).toBe('filtered-list.md');
+    expect(await readFile(await file.path(), 'utf8')).toBe(await readFile('docs/design-system/patterns/filtered-list.md', 'utf8'));
+    await page.goto(url + 'lab/transactions');
+    await page.getByRole('button', { name: '필터 설정' }).click();
+    await expect(page.getByRole('button', { name: '6건 보기' })).toBeVisible();
+  } finally {
+    await server.close();
+  }
 });

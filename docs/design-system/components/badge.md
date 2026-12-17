@@ -4,7 +4,7 @@
 
 ## 미리보기
 
-<ComponentPreview name="badge" />
+<ComponentPreview name="badge" detail />
 
 ## 사용 가이드
 
@@ -16,6 +16,8 @@
 | 성공 · 위험 | 성공 색상은 완료를, 위험 색상은 주의가 필요한 상태를 나타내요. |
 
 ## 코드 예제
+
+<ComponentCode>
 
 ```ts
 import 'keids/styles.css';
@@ -29,5 +31,7 @@ export function reviewStatus(reviewed: boolean) {
   );
 }
 ```
+
+</ComponentCode>
 
 [TypeScript + Vite에서 사용하기](../../engineering/frontend/vite.md)

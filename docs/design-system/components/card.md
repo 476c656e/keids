@@ -4,7 +4,7 @@
 
 ## 미리보기
 
-<ComponentPreview name="card" />
+<ComponentPreview name="card" detail />
 
 ## 사용 가이드
 
@@ -16,6 +16,8 @@
 | 동작형 | 버튼이나 링크가 필요한 경우 k-card__footer를 사용해 내용과 조작 영역을 구분해요. 미리보기의 세부 정보는 직접 펼칠 수 있어요. |
 
 ## 코드 예제
+
+<ComponentCode>
 
 ```ts
 import 'keids/styles.css';
@@ -38,5 +40,7 @@ export function securityCard(onReview: () => void) {
   return createCard(title, description, actions);
 }
 ```
+
+</ComponentCode>
 
 [TypeScript + Vite에서 사용하기](../../engineering/frontend/vite.md)

@@ -4,7 +4,7 @@
 
 ## 미리보기
 
-<ComponentPreview name="list-row" />
+<ComponentPreview name="list-row" detail />
 
 ## 사용 가이드
 
@@ -17,6 +17,8 @@
 | 좁은 폭 | 미리보기에서 좁은 폭을 켜면 요소가 다음 줄로 이동하는 모습을 확인할 수 있어요. |
 
 ## 코드 예제
+
+<ComponentCode>
 
 ```ts
 import 'keids/styles.css';
@@ -37,5 +39,7 @@ export function commentNotificationRow(onChange: (checked: boolean) => void) {
   });
 }
 ```
+
+</ComponentCode>
 
 [TypeScript + Vite에서 사용하기](../../engineering/frontend/vite.md)

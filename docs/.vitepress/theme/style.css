@@ -39,7 +39,7 @@ body {
   width: 34px;
   height: 34px;
   margin-inline-end: 8px;
-  background: url('../../../public/keids-mark.png') center / contain no-repeat;
+  background: url('/keids-mark.png') center / contain no-repeat;
 }
 
 @media (min-width: 768px) {
@@ -59,24 +59,16 @@ body {
     margin-inline-start: 10px;
   }
 
-  .VPNavBar .docs-menu a {
+  .VPNavBar .VPNavBarMenuLink {
     padding-inline: 6px;
   }
 }
 
-.docs-menu {
-  display: flex;
-  align-items: center;
-  gap: clamp(2px, 0.6vw, 12px);
-}
-
-.docs-menu a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--k-space-1);
-  min-height: 34px;
-  padding: 4px 10px;
+.VPNavBar .VPNavBarMenuLink {
+  margin: auto 2px;
+  padding: 0 10px;
+  height: 36px;
+  line-height: 36px;
   border-radius: var(--k-radius-sm);
   color: var(--k-muted);
   font-size: var(--k-type-caption);
@@ -84,21 +76,9 @@ body {
   white-space: nowrap;
 }
 
-.docs-menu a:hover, .docs-menu a[aria-current] {
+.VPNavBar .VPNavBarMenuLink:hover, .VPNavBar .VPNavBarMenuLink.active {
   color: var(--k-accent);
   background: var(--k-accent-soft);
-}
-
-.docs-menu--mobile {
-  display: grid;
-  align-items: stretch;
-  gap: var(--k-space-1);
-}
-
-.docs-menu--mobile a {
-  justify-content: flex-start;
-  min-height: var(--k-control-md);
-  font-size: var(--k-type-label);
 }
 
 .VPSidebar .VPSidebarItem .text {
@@ -142,7 +122,8 @@ body {
 }
 
 .vp-doc :is(a, button, input, select):focus-visible,
-.docs-menu a:focus-visible {
+.VPNavBar a:focus-visible,
+.VPLocalSearchBox input:focus-visible {
   outline: 2px solid var(--k-focus);
   outline-offset: 3px;
 }
@@ -177,7 +158,16 @@ body {
   font-size: var(--k-type-label);
 }
 
-.docs-home .VPDoc .content-container {
+/* Keep the outline mounted while VitePress finishes pending scroll callbacks. */
+:is(.docs-home, .docs-component-catalog, .docs-example) .VPDoc .aside {
+  display: none;
+}
+
+.docs-example .VPDoc.has-aside .content-container {
+  max-width: none;
+}
+
+.docs-home .VPDoc.has-aside .content-container {
   max-width: 990px;
 }
 
@@ -196,7 +186,7 @@ body {
   content: '';
   inset: 0 0 0 auto;
   width: 60%;
-  background: url('../../../public/images/keids-materials.webp') center right / cover no-repeat;
+  background: url('/images/keids-materials.webp') center right / cover no-repeat;
   filter: grayscale(1) brightness(0.86);
   mask-image: linear-gradient(90deg, transparent, black 50%);
   z-index: -1;
@@ -322,7 +312,7 @@ body {
   .docs-cover::before {
     display: none;
   }
-  .docs-menu a[aria-current], .VPSidebar .VPSidebarItem.is-active > .item {
+  .VPNavBar .VPNavBarMenuLink.active, .VPSidebar .VPSidebarItem.is-active > .item {
     outline: 1px solid Highlight;
   }
 }

@@ -2,8 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const slug = '/patterns/filtered-list';
-const route = `/#${slug}`;
+const route = '/design-system/patterns/filtered-list';
+const catalogRoute = '/design-system/components/';
+const labRoute = '/lab/transactions';
 const patternName = '필터가 있는 목록';
 const exampleNames = ['컴포넌트 카탈로그 예제 열기', '거래내역 필터 예제 열기'];
 const brand = '#212225';
@@ -12,7 +13,7 @@ const darkAccent = '#D6D7DB';
 const darkAccentRgb = 'rgb(214, 215, 219)';
 
 function heading(page) {
-  return page.getByRole('main').getByRole('heading', { name: patternName, exact: true, level: 1 });
+  return page.getByRole('main').getByRole('heading', { name: /^필터가 있는 목록/, level: 1 });
 }
 
 function luminance(rgb) {
@@ -24,26 +25,27 @@ function luminance(rgb) {
 }
 
 test('the filtered-list guide opens from its sidebar group and guide search', async ({ page }) => {
-  await page.goto('/#/');
-  const navigation = page.getByRole('navigation', { name: '디자인 가이드' });
-  const group = navigation.getByText('화면 패턴', { exact: true }).locator('..');
-  const pattern = group.getByRole('link', { name: patternName, exact: true });
-  await expect(pattern).toHaveAttribute('href', `#${slug}`);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/design-system/introduction');
+  const pattern = page.locator('.VPSidebar').getByRole('link', { name: patternName, exact: true });
+  await expect(pattern).toHaveAttribute('href', route);
   await pattern.click();
   await expect(page).toHaveURL(route);
   await expect(heading(page)).toBeVisible();
-  await expect(pattern).toHaveAttribute('aria-current', 'page');
+  await expect(pattern.locator('xpath=ancestor::*[contains(@class,"VPSidebarItem")][1]')).toHaveClass(/\bis-active\b/);
 
-  await page.goto('/#/');
-  await page.getByRole('button', { name: '가이드 검색', exact: true }).click();
-  const search = page.getByRole('dialog', { name: '가이드 검색', exact: true });
-  const query = search.getByRole('combobox', { name: '검색어' });
+  await page.goto('/');
+  await page.getByRole('button', { name: '문서 검색', exact: true }).click();
+  const search = page.locator('.VPLocalSearchBox');
+  const query = search.getByRole('searchbox');
   await query.fill(patternName);
-  await expect(search.getByRole('option', { name: /^필터가 있는 목록\s*화면 패턴$/ })).toBeVisible();
-  await query.press('Enter');
+  const result = search.getByRole('link', { name: patternName, exact: true });
+  await expect(result).toHaveAttribute('href', new RegExp(`^${route}(?:#|$)`));
+  await expect(result).toBeVisible();
+  await result.press('Enter');
   await expect(search).toBeHidden();
-  await expect(page).toHaveURL(route);
-  await expect(page).toHaveTitle(`${patternName} · KEIDS Design System`);
+  await expect(page).toHaveURL(url => url.pathname === route);
+  await expect(page).toHaveTitle(/^필터가 있는 목록/);
   await expect(heading(page)).toBeVisible();
 });
 
@@ -51,41 +53,42 @@ test('pattern guidance leads to both live examples and downloads the Markdown gu
   await page.goto(route);
   await expect(heading(page)).toBeVisible();
   const main = page.getByRole('main');
-  const timing = main.getByRole('region', { name: '상황에 따라 적용 시점 선택', exact: true });
-  await expect(timing.locator('dt')).toHaveText(['즉시 반영', '확인 후 반영']);
-  const immediate = timing.getByText('즉시 반영', { exact: true }).locator('..');
-  const confirmed = timing.getByText('확인 후 반영', { exact: true }).locator('..');
-  await expect(immediate).toContainText(/선택과 함께[^.]*목록[^.]*갱신/);
-  await expect(confirmed).toContainText(/편집 중[^.]*목록[^.]*건수[^.]*유지/);
-  await expect(confirmed).toContainText(/건수[^.]*N건 보기[^.]*적용[^.]*확정/);
-  await expect(confirmed.getByText('11월 · 오래된순 → 2건', { exact: true })).toBeVisible();
-  const cancellation = main.getByRole('region', { name: '취소와 재열기', exact: true });
-  await expect(cancellation).toContainText(/취소[^.]*편집값[^.]*(폐기|버려)/);
-  await expect(cancellation).toContainText(/목록[^.]*적용 조건[^.]*정렬[^.]*유지[^.]*포커스[^.]*시트를 연 버튼/);
-  await expect(cancellation).toContainText(/다시 열[^.]*마지막으로 적용/);
-  const empty = main.getByRole('region', { name: '결과가 0건일 때', exact: true });
-  await expect(empty).toContainText('입금 + 10월 → 0건');
-  await expect(empty).toContainText(/0건 보기[^.]*확정/);
-  await expect(empty).toContainText(/전체 내역 보기[^.]*6건[^.]*복구/);
+  await expect(main.getByRole('heading', { name: '상황에 따라 적용 시점 선택', level: 2 })).toBeVisible();
+  for (const name of [/^즉시 반영/, /^확인 후 반영/]) {
+    await expect(main.getByRole('heading', { name, level: 3 })).toBeVisible();
+  }
+  for (const name of [/^취소와 재열기/, /^결과가 0건일 때/]) {
+    await expect(main.getByRole('heading', { name, level: 2 })).toBeVisible();
+  }
+  for (const text of [
+    /선택과 함께[^.]*목록[^.]*갱신/,
+    /편집 중[^.]*목록[^.]*건수[^.]*유지/,
+    /건수[^.]*N건 보기[^.]*적용[^.]*확정/,
+    /취소[^.]*편집값[^.]*(폐기|버려)/,
+    /목록[^.]*적용 조건[^.]*정렬[^.]*유지[^.]*포커스[^.]*시트를 연 버튼/,
+    /다시 열[^.]*마지막으로 적용/,
+    /0건 보기[^.]*확정/,
+    /전체 내역 보기[^.]*6건[^.]*복구/,
+  ]) {
+    await expect(main).toContainText(text);
+  }
+  await expect(main.getByText('11월 · 오래된순 → 2건', { exact: true })).toBeVisible();
+  await expect(main.getByText('입금 + 10월 → 0건', { exact: true })).toBeVisible();
 
   const guide = main.getByRole('link', { name: '패턴 명세 내려받기', exact: true });
   await expect(guide).toHaveAttribute('download', 'filtered-list.md');
   const [download] = await Promise.all([page.waitForEvent('download'), guide.click()]);
   expect(download.suggestedFilename()).toBe('filtered-list.md');
   const markdown = await readFile(await download.path(), 'utf8');
-  expect(markdown).toMatch(/^# .*필터가 있는 목록/m);
-  for (const term of ['즉시 반영', '확인 후 반영', '취소와 재열기', '0건 보기', '전체 내역 보기']) {
-    expect(markdown).toContain(term);
-  }
-  expect(markdown).toContain('/#/components');
-  expect(markdown).toContain('/#/lab/transactions');
+  const source = new URL('../docs/design-system/patterns/filtered-list.md', import.meta.url);
+  expect(markdown).toBe(await readFile(source, 'utf8'));
 
-  const catalog = immediate.getByRole('link', { name: exampleNames[0], exact: true });
-  const lab = confirmed.getByRole('link', { name: exampleNames[1], exact: true });
-  await expect(catalog).toHaveAttribute('href', '#/components');
-  await expect(lab).toHaveAttribute('href', '#/lab/transactions');
+  const catalog = main.getByRole('link', { name: exampleNames[0], exact: true });
+  const lab = main.getByRole('link', { name: exampleNames[1], exact: true });
+  await expect(catalog).toHaveJSProperty('href', new URL(catalogRoute, page.url()).href);
+  await expect(lab).toHaveJSProperty('href', new URL(labRoute, page.url()).href);
   await catalog.click();
-  await expect(page).toHaveURL('/#/components');
+  await expect(page).toHaveURL(catalogRoute);
   const categories = main.getByRole('group', { name: '컴포넌트 분류' });
   const catalogCount = main.getByRole('status').filter({ hasText: /^\d+개 컴포넌트$/ });
   await expect(catalogCount).toHaveText('8개 컴포넌트');
@@ -98,7 +101,7 @@ test('pattern guidance leads to both live examples and downloads the Markdown gu
 
   await page.goto(route);
   await lab.click();
-  await expect(page).toHaveURL('/#/lab/transactions');
+  await expect(page).toHaveURL(labRoute);
   await expect(main.getByRole('radiogroup', { name: '거래 종류' })).toBeVisible();
   await main.getByRole('button', { name: '필터 설정', exact: true }).click();
   const sheet = page.getByRole('dialog', { name: '조회 조건', exact: true });
@@ -140,18 +143,20 @@ test('the pattern remains readable and passes accessibility scans at 320px in bo
 });
 
 test('brand swatches copy the active palette and primary buttons use its computed colors', async ({ page, context }) => {
-  const colorsRoute = '/#/foundations/color';
+  const colorsRoute = '/design-system/foundations/color';
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto(colorsRoute);
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin });
   const main = page.getByRole('main');
 
   for (const [theme, mode, accent, accentRgb] of [
-    ['light', '라이트 모드', brand, brandRgb],
-    ['dark', '다크 모드', darkAccent, darkAccentRgb],
+    ['light', '라이트 모드로 전환', brand, brandRgb],
+    ['dark', '다크 모드로 전환', darkAccent, darkAccentRgb],
   ]) {
     await test.step(theme, async () => {
       await page.goto(colorsRoute);
-      await page.getByRole('group', { name: '화면 모드' }).getByRole('button', { name: mode, exact: true }).click();
+      await page.getByRole('switch', { name: mode, exact: true }).click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', /^#212225$/i);
       const token = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--k-brand').trim());
@@ -172,9 +177,9 @@ test('brand swatches copy the active palette and primary buttons use its compute
       await expect(main.getByRole('status')).toHaveText(`${accent} 색상값을 복사했습니다.`);
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(accent);
 
-      await page.goto('/#/components/button');
+      await page.goto('/design-system/components/button');
       await page.mouse.move(0, 0);
-      const preview = main.getByRole('region', { name: '미리보기' });
+      const preview = main.getByRole('group', { name: '버튼 미리보기' });
       const primary = preview.getByRole('button', { name: '변경사항 저장', exact: true });
       await expect(primary).toHaveCSS('background-color', accentRgb);
       if (theme === 'dark') {

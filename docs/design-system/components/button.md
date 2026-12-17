@@ -4,7 +4,7 @@
 
 ## 미리보기
 
-<ComponentPreview name="button" />
+<ComponentPreview name="button" detail />
 
 ## 사용 가이드
 
@@ -19,6 +19,8 @@
 | 비활성 | 조건을 충족해야 실행할 수 있는 동작이에요. 근처에 필요한 조건을 알려줘요. |
 
 ## 코드 예제
+
+<ComponentCode>
 
 ```ts
 import 'keids/styles.css';
@@ -36,5 +38,7 @@ export function addSaveActions(form: HTMLFormElement, onCancel: () => void) {
   return (saving: boolean) => setButtonState(save, { loading: saving });
 }
 ```
+
+</ComponentCode>
 
 [TypeScript + Vite에서 사용하기](../../engineering/frontend/vite.md)

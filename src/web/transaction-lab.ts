@@ -1,7 +1,6 @@
 import { createButton, createListRow } from '../dom';
 import { createActionBar, createAdaptiveSheet, createSegmentedControl } from '../lab/controls';
 import { el, icon } from './elements';
-import { filteredListPattern } from './navigation';
 
 const kinds = [
   { value: 'all', label: '전체' },
@@ -88,9 +87,6 @@ function filterInstructions() {
     })),
   );
   notes.setAttribute('aria-labelledby', heading.id);
-  const patternLink = el('a', 'text-link kt-pattern-link', '필터가 있는 목록 패턴', icon('arrow-right', 14));
-  patternLink.href = '#' + filteredListPattern.path;
-  notes.append(patternLink);
   return notes;
 }
 
@@ -186,6 +182,13 @@ export function renderTransactionLab(signal: AbortSignal): HTMLElement {
     signal,
   });
   sheet.element.id = 'transaction-filter-sheet';
+  sheet.element.addEventListener('keydown', event => {
+    if (event.key === '/' || (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey))) {
+      // Keep the site search shortcut inside the current modal interaction.
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, { signal });
   filterButton.setAttribute('aria-controls', sheet.element.id);
   filterButton.addEventListener('click', () => {
     draft = { ...applied };
@@ -211,10 +214,7 @@ export function renderTransactionLab(signal: AbortSignal): HTMLElement {
   work.setAttribute('aria-labelledby', resultHeading.id);
 
   renderResults();
-  return el('article', 'kt-lab',
-    el('header', 'kt-header', el('h1', '', '거래내역 필터'),
-      el('p', '', '2026년 예시 거래내역에서 거래 종류, 조회 월, 정렬을 바꿔 필요한 내역을 찾아보세요.'),
-    ),
+  return el('div', 'kt-lab',
     el('div', 'kt-layout', work, filterInstructions()),
     sheet.element,
   );

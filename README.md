@@ -1,8 +1,8 @@
 # KEIDS · Kei Design System
 
-KEIDS는 `#212225`를 브랜드 기준색으로 쓰는 한국어 웹 디자인 시스템입니다. TypeScript 가이드에서 컴포넌트 8종을 조작하고, VitePress 문서에서 설계 기준과 기술 노트를 읽을 수 있습니다. [웹 가이드](https://design.keikei.dev/) · [KEIDS Docs](https://design.keikei.dev/docs/) · [v0.1 설계안](https://design.keikei.dev/docs/projects/keids/KEIDS-v0.1)
+KEIDS는 `#212225`를 기준색으로 쓰는 한국어 웹 디자인 시스템입니다. VitePress 사이트에서 컴포넌트를 직접 조작하고 사용 코드, 설계 원칙, 기술 노트를 함께 확인할 수 있습니다. [KEIDS Docs](https://design.keikei.dev/) · [컴포넌트 카탈로그](https://design.keikei.dev/design-system/components/) · [문서 작성법](https://design.keikei.dev/projects/keids/writing)
 
-## 가이드 실행
+## 로컬에서 실행하기
 
 Node.js 22.12 이상에서 프로젝트 루트의 다음 명령을 실행합니다.
 
@@ -11,23 +11,21 @@ npm ci
 npm run dev
 ~~~
 
-개발 서버 하나에서 [로컬 가이드](http://127.0.0.1:5173/)와 [로컬 문서](http://127.0.0.1:5173/docs/)를 확인합니다.
+[로컬 문서 홈](http://127.0.0.1:5173/)에서 색상 토큰을 복사하고, 컴포넌트 8종과 실제 화면 예제를 조작할 수 있습니다. 빌드 결과를 확인할 때는 `npm run build` 후 `npm run preview`로 정적 사이트를 엽니다.
 
-첫 화면 패턴 **필터가 있는 목록**은 카탈로그와 거래내역을 예로 들어 즉시 반영과 확인 후 반영의 기준, 취소 시 복귀, 0건일 때의 초기화를 정의합니다. [화면 패턴 가이드](https://design.keikei.dev/#/patterns/filtered-list) · [Markdown 명세](https://design.keikei.dev/docs/design-system/patterns/filtered-list)
-
-**실험실 · 거래내역 필터**에서는 거래 종류를 전환하거나 시트에서 월과 정렬을 정한 뒤 결과를 확인해 보세요. [거래내역 필터 실험 열기](https://design.keikei.dev/#/lab/transactions)
-
-브라우저에서 파일로 보려면 `npm run build` 후 프로젝트의 `index.html`을 엽니다. 이 파일은 `dist/`에서 최근에 빌드한 JavaScript와 CSS를 불러옵니다. 다른 위치로 옮길 때는 `dist/` 폴더 전체를 복사한 뒤 그 안의 `index.html`을 여세요. 두 방식 모두 개발 서버를 종료한 상태에서 사용할 수 있습니다.
+- [필터가 있는 목록](https://design.keikei.dev/design-system/patterns/filtered-list)에서 조건 적용·취소·빈 결과 처리 기준을 읽고 Markdown 명세를 내려받습니다.
+- [거래내역 필터](https://design.keikei.dev/lab/transactions)에서 거래 종류를 전환하거나 시트에서 월과 정렬을 고르고 결과를 확인합니다.
 
 ## Markdown 문서 작성
 
-주제에 맞는 디렉터리에 `.md` 파일과 `# 제목`을 추가하세요. 문서 경로가 공개 URL이 되고, 빌드 시 제목과 본문이 메뉴와 검색에 반영됩니다. 예를 들어 `docs/engineering/rust/ownership.md`는 [Rust의 소유권과 빌림](https://design.keikei.dev/docs/engineering/rust/ownership)으로 열립니다.
+주제에 맞는 디렉터리에 `.md` 파일과 `# 제목`을 추가하세요. 문서 경로가 공개 URL이 되고, 빌드 시 제목과 본문이 메뉴와 검색에 반영됩니다. 예를 들어 `docs/engineering/rust/ownership.md`는 [Rust의 소유권과 빌림](https://design.keikei.dev/engineering/rust/ownership)으로 열립니다.
 
-- `docs/design-system/`에는 설계 원칙과 기초 규칙, 컴포넌트와 화면 패턴을 둡니다. 컴포넌트 8종과 필터 패턴은 가이드와 문서가 Markdown 한 파일을 공유합니다.
+- `docs/design-system/`에는 설계 원칙과 기초 규칙, 컴포넌트와 화면 패턴을 둡니다. 개별 Markdown 문서에 사용법, 상태, 코드와 조작 예제를 함께 둡니다.
 - `docs/engineering/`에는 개발 방법을, `docs/projects/`에는 프로젝트별 설계와 변경 이력을 둡니다.
+- `docs/examples/`와 `docs/lab/`에는 실제 화면에서 동작을 확인하는 예제를 둡니다.
 - `docs/public/images/`에는 문서 이미지를 보관합니다. 미리보기는 Markdown에 `<ComponentPreview name="button" />`을 넣어 기존 DOM 예제를 사용합니다.
 
-문서만 빌드하려면 `npm run docs:build`를 실행합니다. [작성 예제와 검증 방법](https://design.keikei.dev/docs/projects/keids/writing)
+`npm run docs:build`와 `npm run build`는 모두 문서와 브라우저 라이브러리를 함께 빌드합니다. [작성 예제와 검증 방법](https://design.keikei.dev/projects/keids/writing)
 
 ## 다른 TypeScript + Vite 앱에서 사용
 
@@ -42,7 +40,7 @@ npm run dev
    ~~~
 
 2. [타입 선언 파일](https://design.keikei.dev/v1/keids.d.ts)을 앱의 `src/keids.d.ts`로 저장합니다. 이 파일이 앱의 TypeScript 검사 대상에 포함되어야 합니다.
-3. `src/main.ts`에서 필요한 컴포넌트를 가져옵니다. 각 컴포넌트의 **코드 예제 → GitHub Pages**에서 전체 사용 예제를 복사할 수 있습니다. [버튼 예제](https://design.keikei.dev/#/components/button)
+3. `src/main.ts`에서 필요한 컴포넌트를 가져옵니다. 각 컴포넌트의 **코드 예제 → GitHub Pages**에서 전체 사용 예제를 복사할 수 있습니다. [버튼 예제](https://design.keikei.dev/design-system/components/button)
 
    ~~~ts
    import { createButton } from 'https://design.keikei.dev/v1/dom.js';
@@ -79,9 +77,9 @@ const row = createListRow({
 document.body.append(row);
 ~~~
 
-라이브러리는 기본 라이트 토큰을 제공합니다. 어두운 테마는 `<html data-theme="dark">`로 적용합니다. 가이드 앱에서는 사용자의 시스템 설정을 따르거나 라이트·다크 모드를 직접 선택할 수 있습니다. React 프로젝트에서는 선택적 호환 진입점 `keids`에서 `Button`, `ListRow`, `Switch` 등의 컴포넌트를 가져올 수 있습니다.
+라이브러리는 기본 라이트 토큰을 제공합니다. 어두운 테마는 `<html data-theme="dark">`로 적용합니다. 문서 사이트에서는 사용자의 시스템 설정을 따르거나 라이트·다크 모드를 직접 선택할 수 있습니다. React 프로젝트에서는 선택적 호환 진입점 `keids`에서 `Button`, `ListRow`, `Switch` 등의 컴포넌트를 가져올 수 있습니다.
 
-여러 설정을 모은 폼에는 `data-k-density="compact"`를 지정할 수 있습니다. 뷰포트가 48rem 이상이고 기본 포인터가 정밀하며 호버를 지원하면 기본 버튼과 입력 필드의 최소 높이는 36px입니다. 터치 환경에서는 44px입니다. [프로필 예제](https://design.keikei.dev/#/examples/profile)
+여러 설정을 모은 폼에는 `data-k-density="compact"`를 지정할 수 있습니다. 뷰포트가 48rem 이상이고 기본 포인터가 정밀하며 호버를 지원하면 기본 버튼과 입력 필드의 최소 높이는 36px입니다. 터치 환경에서는 44px입니다. [프로필 예제](https://design.keikei.dev/examples/profile)
 
 ## 빌드와 검사
 
@@ -91,7 +89,7 @@ npm test
 npm run preview -- --port 4186
 ~~~
 
-- `dist/`에는 정적 가이드가, `dist/docs/`에는 VitePress 문서가, `dist/v1/`에는 외부 앱용 `styles.css`, `dom.js`, `keids.d.ts`가 생성됩니다. `main`에 push하면 GitHub Actions가 함께 배포합니다. `npm pack`은 라이브러리용 `dist-lib/`와 패키지 메타데이터, README, 라이선스를 포함합니다.
+- `dist/`에는 정적 문서 사이트가, `dist/v1/`에는 외부 앱용 `styles.css`, `dom.js`, `keids.d.ts`가 생성됩니다. `main`에 push하면 GitHub Actions가 함께 배포합니다. `npm pack`은 라이브러리용 `dist-lib/`와 패키지 메타데이터, README, 라이선스를 포함합니다.
 - 브라우저 검사는 설치된 Chrome 또는 Playwright Chromium을 사용합니다. Chromium 설치 명령은 `npx playwright install chromium`입니다. 별도 실행 파일은 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`로 지정합니다.
-- 테스트 서버는 루프백 포트 4197을 사용합니다. 개발 서버와 파일 직접 열기, 키보드, 검색, 테마, 입력 오류와 저장을 확인합니다. 프로필은 카드 너비에 따른 행 정렬, 정밀 포인터·터치별 컨트롤 크기와 스위치 클릭 영역을 검사합니다. 개요·프로필의 라이트와 다크 화면에는 axe 검사를 실행합니다.
+- 테스트 서버는 루프백 포트 4197을 사용합니다. 기존 해시 링크와 `/docs/` 주소의 이동, 키보드, 검색, 테마, 입력 오류와 저장을 확인합니다. 프로필은 카드 너비에 따른 행 정렬, 정밀 포인터·터치별 컨트롤 크기와 스위치 클릭 영역을 검사합니다. 개요·프로필의 라이트와 다크 화면에는 axe 검사를 실행합니다.
 - 8종 카탈로그에서는 분류 필터, 배지와 구분선, 카드 푸터, 토스트를 닫고 다시 표시할 때의 키보드 초점, 좁은 화면의 배치를 확인합니다.

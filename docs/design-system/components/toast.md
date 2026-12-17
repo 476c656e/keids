@@ -4,7 +4,7 @@
 
 ## 미리보기
 
-<ComponentPreview name="toast" />
+<ComponentPreview name="toast" detail />
 
 ## 사용 가이드
 
@@ -16,6 +16,8 @@
 | 닫기 | 미리보기의 알림을 닫으면 알림 표시 버튼으로 포커스가 돌아가요. 코드에서는 clear로 메시지를 지울 수도 있어요. |
 
 ## 코드 예제
+
+<ComponentCode>
 
 ```ts
 import 'keids/styles.css';
@@ -30,5 +32,7 @@ export function addSaveFeedback(container: HTMLElement, onDismiss: () => void) {
   return () => toast.show('변경사항을 저장했어요.');
 }
 ```
+
+</ComponentCode>
 
 [TypeScript + Vite에서 사용하기](../../engineering/frontend/vite.md)

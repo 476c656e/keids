@@ -13,7 +13,7 @@
 
 ## 기술 문서 추가하기
 
-가령 `docs/engineering/frontend/forms.md`를 추가하면 배포 후 `/docs/engineering/frontend/forms`에서 열립니다.
+가령 `docs/engineering/frontend/forms.md`를 추가하면 배포 후 `/engineering/frontend/forms`에서 열립니다.
 
 ~~~md
 # 폼의 입력 오류 처리
@@ -39,12 +39,14 @@
 
 <ComponentPreview name="switch" />
 
+컬러나 서체처럼 디자인 토큰을 확인하는 문서에서는 `<FoundationPreview name="color" />` 등을 사용합니다. 비교에 필요한 이름은 `color`, `typography`, `spacing`, `radius`입니다. [컬러에서 확인하기](../../design-system/foundations/color.md)
+
 ## 기존 명세 수정하기
 
-[버튼 명세](../../design-system/components/button.md)처럼 컴포넌트 명세에는 제목과 요약, 미리보기, 사용 가이드와 상태 표, TypeScript 코드 블록을 둡니다. 같은 파일에서 컴포넌트 가이드의 설명과 복사용 코드를 가져옵니다. [필터가 있는 목록](../../design-system/patterns/filtered-list.md)은 두 적용 방식과 화면 구성 항목을 `###`으로 나눕니다. 이 파일이 기존 가이드의 본문과 내려받는 명세의 원본입니다.
+[버튼 명세](../../design-system/components/button.md)처럼 컴포넌트 문서에는 제목과 요약, 미리보기, 사용 가이드와 상태 표, TypeScript 코드 블록을 둡니다. VitePress에서 Markdown 본문을 직접 렌더링합니다. [필터가 있는 목록](../../design-system/patterns/filtered-list.md)은 적용 방식과 화면 구성을 `###`의 작은 단락으로 나눕니다. 이 파일에서 패턴 본문과 다운로드용 Markdown을 함께 관리합니다.
 
 ## 확인과 배포
 
-1. `npm run dev`를 실행하고 `/docs/`에서 본문과 링크를 확인합니다. 파일을 새로 만들거나 제목을 바꾼 뒤에는 개발 서버를 다시 시작해 메뉴에 반영합니다.
-2. `npm run build`로 링크, 컴포넌트 문서와 정적 출력물을 검사합니다. `npm run preview`에서 문서 주소로 바로 들어가 새로고침해 봅니다.
-3. `main`에 push하면 GitHub Actions가 가이드와 문서를 함께 배포합니다. [Pages 배포 과정](../../engineering/infrastructure/github-pages.md)
+1. `npm run dev`를 실행하고 루트에서 본문과 링크를 확인합니다. 파일을 새로 만들거나 제목을 바꾼 뒤에는 개발 서버를 다시 시작해 메뉴에 반영합니다.
+2. `npm run build`로 링크와 정적 출력물을 검사합니다. `npm run preview`에서 문서 주소로 바로 들어가 새로고침해 봅니다.
+3. `main`에 push하면 GitHub Actions가 사이트와 라이브러리를 함께 배포합니다. [Pages 배포 과정](../../engineering/infrastructure/github-pages.md)

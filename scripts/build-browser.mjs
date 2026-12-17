@@ -9,6 +9,16 @@ const channel = new URL(distribution.distributionUrl);
 const output = join(root, 'dist', basename(channel.pathname));
 mkdirSync(output, { recursive: true });
 
+// Keep the public license notices alongside the static site after the VitePress build.
+const notices = [
+  'lucide/LICENSE', 'vitepress/LICENSE', 'vue/LICENSE', '@vueuse/core/LICENSE',
+  'minisearch/LICENSE.txt', 'mark.js/LICENSE', 'focus-trap/LICENSE', 'tabbable/LICENSE',
+].map(path => {
+  const license = readFileSync(join(root, 'node_modules', path), 'utf8');
+  return `## ${path.slice(0, path.lastIndexOf('/'))}\n\n${license.trim()}`;
+});
+writeFileSync(join(root, 'dist/third-party-licenses.txt'), notices.join('\n\n') + '\n');
+
 for (const file of ['styles.css', 'dom.js']) {
   copyFileSync(join(library, file), join(output, file));
 }

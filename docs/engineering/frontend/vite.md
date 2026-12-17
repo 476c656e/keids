@@ -22,7 +22,7 @@ const button = createButton({
 document.querySelector('#app')?.append(button);
 ```
 
-컴포넌트 상세의 **코드 예제 → GitHub Pages**에서 해당 컴포넌트의 URL 가져오기 예제를 복사할 수 있습니다. 패키지 사용 앱에서 스타일만 이 경로로 받고 싶으면 기존 `import 'keids/styles.css'`를 위 링크로 교체합니다. [버튼 사용 예제](https://design.keikei.dev/#/components/button)
+컴포넌트 상세의 **코드 예제 → GitHub Pages**에서 해당 컴포넌트의 URL 가져오기 예제를 복사할 수 있습니다. 패키지 사용 앱에서 스타일만 이 경로로 받고 싶으면 기존 `import 'keids/styles.css'`를 위 링크로 교체합니다. [버튼 사용 예제](../../design-system/components/button.md)
 
 ## 타입과 캐시 확인하기
 
@@ -41,4 +41,4 @@ import 'keids/styles.css';
 document.querySelector('#app')?.append(createButton({ label: '저장' }));
 ```
 
-웹 가이드를 직접 빌드할 때의 `base: './'`, 라이브러리 패키지, 공개 브라우저 파일은 각자의 진입점에서 관리합니다. [KEIDS 아키텍처](../../projects/keids/architecture.md) · [Vite 프로덕션 빌드](https://vite.dev/guide/build.html)
+사용법과 라이브 예제는 VitePress 문서에 있습니다. 외부 앱은 라이브러리 패키지나 공개 브라우저 파일을 통합합니다. [KEIDS 아키텍처](../../projects/keids/architecture.md) · [Vite 프로덕션 빌드](https://vite.dev/guide/build.html)

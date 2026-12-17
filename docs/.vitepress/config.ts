@@ -1,18 +1,26 @@
 import { defineConfig } from 'vitepress';
+import { legacyHashRedirect, legacyPaths } from './redirects';
 import { sidebar } from './sidebar';
 
 export default defineConfig({
   lang: 'ko-KR',
   title: 'KEIDS Docs',
-  description: '디자인 시스템 사용법, 웹 개발과 인프라, 프로젝트 설계 기록',
-  base: '/docs/',
-  outDir: '../dist/docs',
+  description: 'KEIDS 디자인 시스템 사용법과 실시간 예제, 웹 개발과 인프라, 프로젝트 설계 기록',
+  base: '/',
+  outDir: '../dist',
   cleanUrls: true,
+  ...legacyPaths,
   markdown: {
     theme: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
+    config(md) {
+      // Downloadable Markdown keeps public URLs. Render these as same-site links on every host.
+      const normalize = md.normalizeLink;
+      md.normalizeLink = url => normalize(url.replace(/^https:\/\/design\.keikei\.dev(?=\/(?:design-system|lab|projects)\/)/, ''));
+    },
   },
   appearance: { storageKey: 'keids.theme' },
   head: [
+    ['script', {}, legacyHashRedirect],
     ['link', { rel: 'icon', href: '/keids-mark.png' }],
     ['meta', { name: 'theme-color', content: '#212225' }],
     ['script', {}, `(() => {
@@ -29,8 +37,14 @@ export default defineConfig({
   ],
   themeConfig: {
     siteTitle: 'Keids.',
-    logoLink: { link: '/#/', target: '_self' },
-    nav: [{ component: 'SiteMenu' }],
+    logoLink: '/',
+    nav: [
+      { text: 'Design System', link: '/design-system/introduction', activeMatch: '^/design-system/(?!components)' },
+      { text: 'Components', link: '/design-system/components/', activeMatch: '^/design-system/components/' },
+      { text: 'Engineering', link: '/engineering/frontend/vite', activeMatch: '^/engineering/' },
+      { text: 'Lab', link: '/lab/transactions', activeMatch: '^/lab/' },
+      { text: 'GitHub', link: 'https://github.com/476c656e/keids' },
+    ],
     sidebar,
     outline: { level: [2, 3], label: '이 페이지에서' },
     docFooter: { prev: '이전 문서', next: '다음 문서' },

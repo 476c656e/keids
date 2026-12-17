@@ -10,5 +10,5 @@
     "noEmit": true,
     "types": ["vite/client"]
   },
-  "include": ["src/main.ts", "src/web", "src/dom", "vite.config.ts", "vite.library.config.ts"]
+  "include": ["src/web", "src/dom", "src/lab", "vite.library.config.ts", "docs/.vitepress/*.ts"]
 }

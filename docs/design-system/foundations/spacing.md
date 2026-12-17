@@ -4,6 +4,8 @@
 
 ## 간격
 
+<FoundationPreview name="spacing" />
+
 | 토큰 | 크기 | 사용 예 |
 | --- | --- | --- |
 | `--k-space-1` · `--k-space-2` | 4 · 8px | 레이블과 설명, 아이콘과 글자 |
@@ -13,8 +15,8 @@
 
 ## 모서리
 
-버튼과 필드는 `--k-radius-sm`(8px), 결과 피드백은 `--k-radius-md`(12px), 카드는 `--k-radius-lg`(16px)를 사용합니다. [간격과 형태 비교하기](https://design.keikei.dev/#/foundations/spacing)
+<FoundationPreview name="radius" />
 
 ## 컨트롤의 크기
 
-기본 버튼과 입력 필드는 최소 44px입니다. 넓은 화면에서 정밀 포인터와 호버를 지원하고 `data-k-density="compact"`가 지정된 경우 기본 크기의 두 컨트롤은 36px까지 줄어듭니다. 스위치와 체크박스의 레이블은 두 밀도에서 모두 44px 높이의 조작 영역을 제공합니다. [설정 화면에서 확인하기](https://design.keikei.dev/#/examples/profile)
+기본 버튼과 입력 필드는 최소 44px입니다. 넓은 화면에서 정밀 포인터와 호버를 지원하고 `data-k-density="compact"`가 지정된 경우 기본 크기의 두 컨트롤은 36px까지 줄어듭니다. 스위치와 체크박스의 레이블은 두 밀도에서 모두 44px 높이의 조작 영역을 제공합니다. [설정 화면에서 확인하기](../../examples/profile.md)
