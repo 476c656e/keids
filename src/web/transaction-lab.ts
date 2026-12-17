@@ -73,18 +73,17 @@ function labeledControl(control: HTMLElement, label: string, id: string) {
 }
 
 function filterInstructions() {
-  const heading = el('h2', '', '필터 구성');
+  const heading = el('h2', '', '필터 사용법');
   heading.id = 'transaction-filter-heading';
   const descriptions = [
-    ['거래 종류', '동급의 선택지를 같은 폭으로 나누고, 선택한 항목은 체크 표시로도 알려줘요.'],
-    ['조회 조건', '조회 조건은 좁은 화면의 하단, 넓은 화면의 중앙에 열려요. 같은 화면 안에서 월과 정렬을 고를 수 있어요.'],
-    ['확인과 취소', '건수를 보여주는 확정 버튼 하나를 브랜드색으로 강조해요. 취소하면 고르던 조건을 버려요.'],
+    ['거래 종류', '전체, 입금, 출금 중 하나를 선택하면 목록이 바로 바뀌어요.'],
+    ['조회 월과 정렬', '필터 설정에서 월과 정렬을 고른 뒤 건수를 확인하고 적용하세요. 취소하면 기존 목록을 유지해요.'],
+    ['결과가 없을 때', '전체 내역 보기를 누르면 모든 거래를 최신순으로 다시 볼 수 있어요.'],
   ];
   const notes = el('aside', 'kt-notes', heading,
-    el('dl', '', ...descriptions.map(([name, description]) => {
-      const term = el('dt', '', name);
-      return el('div', 'kt-note', term, el('dd', '', description));
-    })),
+    el('dl', '', ...descriptions.map(([name, description]) =>
+      el('div', 'kt-note', el('dt', '', name), el('dd', '', description)),
+    )),
   );
   notes.setAttribute('aria-labelledby', heading.id);
   return notes;
