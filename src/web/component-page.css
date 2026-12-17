@@ -163,6 +163,43 @@
   color: var(--k-muted);
 }
 
+.kg-code-distribution {
+  max-inline-size: 22rem;
+  margin-block-start: var(--k-space-3);
+}
+
+.kg-code-setup {
+  margin-block-start: var(--k-space-4);
+  color: var(--k-muted);
+  font-size: var(--k-type-label);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.kg-code-setup p {
+  margin: 0;
+}
+
+.kg-code-setup pre {
+  margin: var(--k-space-2) 0;
+  padding: var(--k-space-2) var(--k-space-3);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-ink);
+  background: var(--k-subtle);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.kg-code-setup code {
+  font-family: var(--k-mono);
+}
+
+.kg-code-setup a {
+  color: var(--k-accent);
+  text-underline-offset: 0.2em;
+}
+
 .kg-code {
   margin-top: 14px;
   overflow: hidden;

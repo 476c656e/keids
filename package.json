@@ -26,7 +26,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && npm run build:lib",
+    "build": "tsc --noEmit && vite build && npm run build:lib && node scripts/build-browser.mjs",
     "build:lib": "vite build --config vite.library.config.ts && tsc -p tsconfig.lib.json",
     "preview": "vite preview",
     "test": "playwright test"

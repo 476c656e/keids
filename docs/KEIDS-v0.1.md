@@ -82,7 +82,7 @@ KEIDS의 첫 적용처는 한국어 반응형 웹 제품이다. 이번 버전의
 
 ## 실험실 · 거래내역 필터
 
-거래 종류를 고르고 조회 조건을 바꾸는 짧은 흐름으로 세 가지 부품을 시험한다. 화면 위치와 확정 방식은 KEIDS의 웹 설계이고, 데이터는 2026년 10~12월의 가상 내역 6건이다. 시범 부품의 소스는 `src/lab/controls.ts`와 `src/lab/controls.css`에 있다. [거래내역 필터 열기](https://476c656e.github.io/keids/#/lab/transactions)
+거래 종류를 고르고 조회 조건을 바꾸는 짧은 흐름으로 세 가지 부품을 시험한다. 화면 위치와 확정 방식은 KEIDS의 웹 설계이고, 데이터는 2026년 10~12월의 가상 내역 6건이다. 시범 부품의 소스는 `src/lab/controls.ts`와 `src/lab/controls.css`에 있다. [거래내역 필터 열기](https://keids.keikei.dev/#/lab/transactions)
 
 ![거래내역에서 11월과 오래된순을 선택했을 때의 조회 조건 시트](transaction-lab.webp)
 

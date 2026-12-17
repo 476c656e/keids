@@ -1,6 +1,6 @@
 # KEIDS · Kei Design System
 
-KEIDS v0.1은 `#212225`를 브랜드 기준색으로 쓰는 한국어 웹 디자인 시스템입니다. 웹 가이드는 순수 TypeScript로 DOM을 만들고 Vite로 실행·빌드합니다. 카탈로그의 8개 컴포넌트를 조작하거나, 상세 화면에서 복사 가능한 예제와 사용법을 확인할 수 있습니다. [KEIDS 웹 가이드](https://476c656e.github.io/keids/) · [v0.1 설계안](docs/KEIDS-v0.1.md)
+KEIDS v0.1은 `#212225`를 브랜드 기준색으로 쓰는 한국어 웹 디자인 시스템입니다. 웹 가이드는 순수 TypeScript로 DOM을 만들고 Vite로 실행·빌드합니다. 카탈로그의 8개 컴포넌트를 조작하거나, 상세 화면에서 복사 가능한 예제와 사용법을 확인할 수 있습니다. [KEIDS 웹 가이드](https://keids.keikei.dev/) · [v0.1 설계안](docs/KEIDS-v0.1.md)
 
 ## 가이드 실행
 
@@ -13,13 +13,39 @@ npm run dev
 
 개발 서버의 기본 주소는 [KEIDS 로컬 가이드](http://127.0.0.1:5173/)입니다. 소스를 바꾸면 이 화면에 반영됩니다.
 
-첫 화면 패턴 **필터가 있는 목록**은 카탈로그와 거래내역을 예로 들어 즉시 반영과 확인 후 반영의 기준, 취소 시 복귀, 0건일 때의 초기화를 정의합니다. [화면 패턴 가이드](https://476c656e.github.io/keids/#/patterns/filtered-list) · [Markdown 명세](docs/filtered-list.md)
+첫 화면 패턴 **필터가 있는 목록**은 카탈로그와 거래내역을 예로 들어 즉시 반영과 확인 후 반영의 기준, 취소 시 복귀, 0건일 때의 초기화를 정의합니다. [화면 패턴 가이드](https://keids.keikei.dev/#/patterns/filtered-list) · [Markdown 명세](docs/filtered-list.md)
 
-**실험실 · 거래내역 필터**에서는 거래 종류를 전환하거나 시트에서 월과 정렬을 정한 뒤 결과를 확인해 보세요. [거래내역 필터 실험 열기](https://476c656e.github.io/keids/#/lab/transactions)
+**실험실 · 거래내역 필터**에서는 거래 종류를 전환하거나 시트에서 월과 정렬을 정한 뒤 결과를 확인해 보세요. [거래내역 필터 실험 열기](https://keids.keikei.dev/#/lab/transactions)
 
 브라우저에서 파일로 보려면 `npm run build` 후 프로젝트의 `index.html`을 엽니다. 이 파일은 `dist/`에서 최근에 빌드한 JavaScript와 CSS를 불러옵니다. 다른 위치로 옮길 때는 `dist/` 폴더 전체를 복사한 뒤 그 안의 `index.html`을 여세요. 두 방식 모두 개발 서버를 종료한 상태에서 사용할 수 있습니다.
 
-## 다른 TypeScript 프로젝트에서 사용
+## 다른 TypeScript + Vite 앱에서 사용
+
+### GitHub Pages에서 자동 업데이트 받기
+
+외부 앱이 실행될 때 KEIDS의 CSS와 DOM 모듈을 불러옵니다. 처음 연결한 뒤에는 같은 `/v1/` 주소에 배포한 디자인과 호환되는 동작 변경을 앱 재빌드 없이 받을 수 있습니다.
+
+1. 앱의 `index.html`에서 `<head>`에 다음 링크를 한 번 추가합니다.
+
+   ~~~html
+   <link rel="stylesheet" href="https://keids.keikei.dev/v1/styles.css">
+   ~~~
+
+2. [타입 선언 파일](https://keids.keikei.dev/v1/keids.d.ts)을 앱의 `src/keids.d.ts`로 저장합니다. 이 파일이 앱의 TypeScript 검사 대상에 포함되어야 합니다.
+3. `src/main.ts`에서 필요한 컴포넌트를 가져옵니다. 각 컴포넌트의 **코드 예제 → GitHub Pages**에서 전체 사용 예제를 복사할 수 있습니다. [버튼 예제](https://keids.keikei.dev/#/components/button)
+
+   ~~~ts
+   import { createButton } from 'https://keids.keikei.dev/v1/dom.js';
+
+   const save = createButton({ label: '저장' });
+   document.querySelector('#app')?.append(save);
+   ~~~
+
+기존 패키지 앱에서 **디자인만** 자동으로 받으려면 `import 'keids/styles.css'`를 1번의 링크로 교체합니다. 이 경우 컴포넌트 코드와 타입은 설치한 패키지를 사용합니다. 동일한 스타일을 두 번 불러오면 나중에 적용된 규칙이 앞선 규칙을 덮어쓸 수 있습니다.
+
+브라우저는 다음 방문이나 새로고침 때 원격 파일을 요청하고, 캐시가 유효하면 이전 버전을 잠시 재사용할 수 있습니다. 열린 화면에는 새로고침 후 반영됩니다. 새 API를 사용하려면 타입 선언도 새로 받고 앱 코드를 빌드합니다.
+
+### 로컬 패키지로 설치하기
 
 이 프로젝트에서 아래 두 명령을 실행하면 설치 가능한 로컬 패키지가 만들어집니다.
 
@@ -45,7 +71,7 @@ document.body.append(row);
 
 라이브러리는 기본 라이트 토큰을 제공합니다. 어두운 테마는 `<html data-theme="dark">`로 적용합니다. 가이드 앱에서는 사용자의 시스템 설정을 따르거나 라이트·다크 모드를 직접 선택할 수 있습니다. React 프로젝트에서는 선택적 호환 진입점 `keids`에서 `Button`, `ListRow`, `Switch` 등의 컴포넌트를 가져올 수 있습니다.
 
-여러 설정을 모은 폼에는 `data-k-density="compact"`를 지정할 수 있습니다. 뷰포트가 48rem 이상이고 기본 포인터가 정밀하며 호버를 지원하면 기본 버튼과 입력 필드의 최소 높이는 36px입니다. 터치 환경에서는 44px입니다. [프로필 예제](https://476c656e.github.io/keids/#/examples/profile)
+여러 설정을 모은 폼에는 `data-k-density="compact"`를 지정할 수 있습니다. 뷰포트가 48rem 이상이고 기본 포인터가 정밀하며 호버를 지원하면 기본 버튼과 입력 필드의 최소 높이는 36px입니다. 터치 환경에서는 44px입니다. [프로필 예제](https://keids.keikei.dev/#/examples/profile)
 
 ## 빌드와 검사
 
@@ -55,7 +81,7 @@ npm test
 npm run preview -- --port 4186
 ~~~
 
-- `dist/`에는 파일과 웹 서버에서 모두 열리는 정적 가이드가 생성됩니다. `dist-lib/`에는 DOM 및 React 진입점, 타입 선언, CSS가 생성됩니다.
+- `dist/`에는 정적 가이드가, `dist/v1/`에는 외부 앱용 `styles.css`, `dom.js`, `keids.d.ts`가 생성됩니다. `main`에 push하면 GitHub Actions가 함께 배포합니다. `dist-lib/`에는 패키지용 DOM 및 React 진입점, 타입 선언, CSS가 생성됩니다.
 - 브라우저 검사는 설치된 Chrome 또는 Playwright Chromium을 사용합니다. Chromium 설치 명령은 `npx playwright install chromium`입니다. 별도 실행 파일은 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`로 지정합니다.
 - 테스트 서버는 루프백 포트 4197을 사용합니다. 개발 서버와 파일 직접 열기, 키보드, 검색, 테마, 입력 오류와 저장을 확인합니다. 프로필은 카드 너비에 따른 행 정렬, 정밀 포인터·터치별 컨트롤 크기와 스위치 클릭 영역을 검사합니다. 개요·프로필의 라이트와 다크 화면에는 axe 검사를 실행합니다.
 - 8종 카탈로그에서는 분류 필터, 배지와 구분선, 카드 푸터, 토스트를 닫고 다시 표시할 때의 키보드 초점, 좁은 화면의 배치를 확인합니다.

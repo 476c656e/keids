@@ -32,6 +32,34 @@ test('all eight guides include working examples, usage and code', async ({ page 
   }
 });
 
+test('component examples switch between the public browser module and the local package', async ({ page }) => {
+  const base = 'https://keids.keikei.dev/v1/';
+  const example = page.getByRole('region', { name: '코드 예제', exact: true });
+  const source = example.locator('pre[aria-label="TypeScript 예제 코드"]');
+  const types = example.getByRole('link', { name: 'keids.d.ts', exact: true });
+  await page.setViewportSize({ width: 320, height: 740 });
+
+  for (const [id, name] of Object.entries(components)) {
+    await page.goto(`${catalog}/${id}`);
+    await expect(example.getByRole('radio', { name: 'GitHub Pages' })).toBeChecked();
+    await expect(types).toHaveAttribute('href', base + 'keids.d.ts');
+    await expect(example.getByText(`<link rel="stylesheet" href="${base}styles.css">`, { exact: true })).toBeVisible();
+    await expect(source).toContainText(`create${name}`);
+    await expect(source).toContainText(`from '${base}dom.js'`);
+    await expect(source).not.toContainText('keids/styles.css');
+    const remoteCode = await source.textContent();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+    await example.getByRole('radio', { name: '로컬 패키지' }).check();
+    await expect(types).toBeHidden();
+    await expect(source).toContainText("import 'keids/styles.css'");
+    await expect(source).toContainText("from 'keids/dom'");
+    await expect(source).not.toContainText(base);
+    await example.getByRole('radio', { name: 'GitHub Pages' }).check();
+    await expect(source).toHaveText(remoteCode);
+  }
+});
+
 for (const theme of ['light', 'dark']) {
   test(`catalog shows badge, card, row and toast designs in ${theme} theme`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });

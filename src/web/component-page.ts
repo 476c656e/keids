@@ -1,5 +1,7 @@
 import { createButton, setButtonState } from '../dom';
+import { createSegmentedControl } from '../lab/controls';
 import { renderComponentExample } from './component-examples';
+import { distributionUrl } from './distribution.json';
 import { el, icon } from './elements';
 import type { ComponentId } from './navigation';
 
@@ -242,8 +244,11 @@ function componentSection(id: string, title: string, ...children: Node[]) {
 }
 
 function codeExample(id: ComponentId, code: string, signal: AbortSignal) {
-  const source = `import 'keids/styles.css';\n\n${code}`;
-  const text = el('code', '', source);
+  const sources = {
+    pages: code.replace("from 'keids/dom'", `from '${distributionUrl}dom.js'`),
+    local: `import 'keids/styles.css';\n\n${code}`,
+  };
+  const text = el('code', '', sources.pages);
   const pre = el('pre', '', text);
   pre.tabIndex = 0;
   pre.setAttribute('aria-label', 'TypeScript 예제 코드');
@@ -254,16 +259,42 @@ function codeExample(id: ComponentId, code: string, signal: AbortSignal) {
   copy.prepend(icon('copy', 15));
   let latestCopy = 0;
 
+  const typesLink = el('a', '', 'keids.d.ts');
+  typesLink.href = `${distributionUrl}keids.d.ts`;
+  typesLink.download = 'keids.d.ts';
+  typesLink.target = '_blank';
+  typesLink.rel = 'noopener';
+  const stylesheet = el('pre', '', el('code', '', `<link rel="stylesheet" href="${distributionUrl}styles.css">`));
+  const setup = el('div', 'kg-code-setup',
+    el('p', '', '처음 한 번 ', el('code', '', 'index.html'), '의 ', el('code', '', '<head>'), '에 스타일 링크를 추가해요.'),
+    stylesheet,
+    el('p', '', typesLink, ' 파일을 ', el('code', '', 'src/keids.d.ts'), '로 저장해요.'),
+  );
+
   function showCopyFeedback(message: string, copied = false) {
     setButtonState(copy, { label: copied ? '복사 완료' : '코드 복사' });
     copy.querySelector('svg')?.replaceWith(icon(copied ? 'check' : 'copy', 15));
     feedback.textContent = message;
   }
 
+  const distribution = createSegmentedControl<'pages' | 'local'>({
+    label: '사용 방식',
+    items: [{ value: 'pages', label: 'GitHub Pages' }, { value: 'local', label: '로컬 패키지' }],
+    value: 'pages',
+    onChange(mode) {
+      if (signal.aborted) return;
+      latestCopy++;
+      setup.hidden = mode === 'local';
+      text.textContent = sources[mode];
+      showCopyFeedback('');
+    },
+  });
+  distribution.element.classList.add('kg-code-distribution');
+
   copy.addEventListener('click', async () => {
     const request = ++latestCopy;
     try {
-      await navigator.clipboard.writeText(source);
+      await navigator.clipboard.writeText(text.textContent ?? '');
     } catch {
       if (signal.aborted || request !== latestCopy) return;
       const selection = window.getSelection();
@@ -283,5 +314,7 @@ function codeExample(id: ComponentId, code: string, signal: AbortSignal) {
   }, { signal });
 
   const codeHeader = el('div', 'kg-code-header', el('span', '', 'TypeScript'), copy);
-  return componentSection(`component-${id}-code`, '코드 예제', el('div', 'kg-code', codeHeader, pre), feedback);
+  return componentSection(`component-${id}-code`, '코드 예제',
+    distribution.element, setup, el('div', 'kg-code', codeHeader, pre), feedback,
+  );
 }
