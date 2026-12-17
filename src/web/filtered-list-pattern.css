@@ -1,0 +1,131 @@
+.kf-guide {
+  container: filtered-list-guide / inline-size;
+  max-inline-size: 61rem;
+  min-inline-size: 0;
+  color: var(--k-ink);
+}
+
+.kf-guide .page-intro p,
+.kf-section > p {
+  max-inline-size: 46rem;
+  font-size: var(--k-type-body);
+}
+
+.kf-guide .page-intro h1 {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+}
+
+.kf-guide .page-intro h1,
+.kf-section h2,
+.kf-section dt {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.kf-section + .kf-section {
+  margin-block-start: var(--k-space-8);
+}
+
+.kf-section h2 {
+  margin: 0 0 var(--k-space-3);
+  font-size: var(--k-type-heading);
+  font-weight: 730;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.kf-section p,
+.kf-layout dd {
+  margin: 0;
+  color: var(--k-muted);
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.kf-section p + p {
+  margin-block-start: var(--k-space-2);
+}
+
+.kf-comparison,
+.kf-layout {
+  display: grid;
+  margin: 0;
+  border-block: 1px solid var(--k-group-line);
+}
+
+.kf-comparison > div,
+.kf-layout > div {
+  display: grid;
+  align-content: start;
+  gap: var(--k-space-1) var(--k-space-5);
+  min-inline-size: 0;
+  padding-block: var(--k-space-3);
+}
+
+.kf-comparison > div + div,
+.kf-layout > div + div {
+  border-block-start: 1px solid var(--k-group-line);
+}
+
+.kf-comparison dt,
+.kf-layout dt {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.kf-comparison dt {
+  font-size: var(--k-type-body);
+}
+
+.kf-comparison dd {
+  margin: 0;
+}
+
+.kf-comparison dd,
+.kf-layout {
+  font-size: var(--k-type-label);
+}
+
+.kf-section strong {
+  color: var(--k-ink);
+  font-weight: 700;
+}
+
+.kf-link {
+  display: inline-block;
+  max-inline-size: 100%;
+  margin-block-start: var(--k-space-2);
+  color: var(--k-accent);
+  font-size: var(--k-type-label);
+  font-weight: 650;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.kf-download {
+  margin-block-start: var(--k-space-3);
+}
+
+@container filtered-list-guide (min-width: 38rem) {
+  .kf-comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kf-comparison > div {
+    padding-inline-end: var(--k-space-6);
+  }
+
+  .kf-comparison > div + div {
+    padding-inline: var(--k-space-6) 0;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--k-group-line);
+  }
+
+  .kf-layout > div {
+    grid-template-columns: minmax(7rem, 0.22fr) minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "keids",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "KEIDS TypeScript DOM 컴포넌트, 디자인 토큰과 Vite 가이드",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/keids/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./dom": {
+      "types": "./dist-lib/dom/index.d.ts",
+      "import": "./dist-lib/dom.js"
+    },
+    "./styles.css": {
+      "types": "./dist-lib/styles.d.ts",
+      "default": "./dist-lib/styles.css"
+    }
+  },
+  "files": [
+    "dist-lib",
+    "docs",
+    "public/images/keids-materials.webp"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && npm run build:lib",
+    "build:lib": "vite build --config vite.library.config.ts && tsc -p tsconfig.lib.json",
+    "preview": "vite preview",
+    "test": "playwright test"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0 <20",
+    "react-dom": ">=18.2.0 <20"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.13.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "lucide": "1.59.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.4"
+  }
+}

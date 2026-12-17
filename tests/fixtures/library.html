@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KEIDS 라이브러리 검증</title>
+  </head>
+  <body>
+    <main id="fixture"></main>
+    <script type="module">
+      import { createElement, useState } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { Button, Card, ListRow, TextField } from '/src/keids/index.ts';
+      import '/src/keids/styles.css';
+
+      function LibraryFixture() {
+        const [activated, setActivated] = useState(false);
+        return [
+          createElement(Button, { hidden: true, key: 'button' }, '숨겨진 버튼'),
+          createElement(Card, { hidden: true, key: 'card' }, '숨겨진 카드 내용'),
+          createElement(TextField, {
+            hidden: true,
+            key: 'field',
+            name: 'hidden-field',
+            label: '숨겨진 필드 레이블',
+            hint: '숨겨진 필드 도움말',
+          }),
+          createElement('section', {
+            key: 'narrow-row',
+            'aria-label': '좁은 목록 행',
+            style: { width: '320px' },
+          }, createElement(ListRow, {
+            title: createElement('h2', { style: { font: 'inherit', margin: 0 } }, '알림 이력'),
+            description: '계정의 이메일 알림 기록입니다.',
+            leading: createElement('span', { 'aria-hidden': true }, '✦'),
+            trailing: createElement(Button, { onClick: () => setActivated(true) },
+              'ExportAccountPreferencesAndNotificationHistoryAsAnArchive'),
+          })),
+          createElement('p', { key: 'result', role: 'status' }, activated ? '알림 이력을 준비했어요.' : ''),
+        ];
+      }
+
+      createRoot(document.getElementById('fixture')).render(createElement(LibraryFixture));
+    </script>
+  </body>
+</html>

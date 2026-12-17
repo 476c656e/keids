@@ -1,0 +1,254 @@
+.kt-lab {
+  container: transaction-lab / inline-size;
+  max-inline-size: 72rem;
+  min-inline-size: 0;
+  color: var(--k-ink);
+}
+
+.kt-header {
+  margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.kt-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, var(--k-type-title));
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.kt-header p {
+  max-inline-size: 38rem;
+  margin: var(--k-space-3) 0 0;
+  color: var(--k-muted);
+  font-size: var(--k-type-body);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.kt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--k-space-5);
+}
+
+@container transaction-lab (min-width: 52rem) {
+  .kt-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.45fr);
+    gap: var(--k-space-6);
+  }
+}
+
+.kt-work,
+.kt-notes {
+  min-inline-size: 0;
+  padding: clamp(0.875rem, 2.8vw, 1.5rem);
+  border: 1px solid var(--k-group-line);
+  border-radius: var(--k-radius-lg);
+}
+
+.kt-work {
+  background: var(--k-surface);
+}
+
+.kt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--k-space-2) var(--k-space-4);
+  margin-block-end: var(--k-space-5);
+}
+
+.kt-toolbar h2,
+.kt-notes h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 730;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.kt-toolbar .k-button {
+  flex: 0 0 auto;
+  max-inline-size: 100%;
+}
+
+.kt-control {
+  display: grid;
+  gap: var(--k-space-2);
+  min-inline-size: 0;
+}
+
+.kt-work > .kt-control .kl-segmented {
+  max-inline-size: 24rem;
+}
+
+.kt-control-label {
+  margin: 0;
+  color: var(--k-muted);
+  font-size: var(--k-type-label);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.kt-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--k-space-2) var(--k-space-4);
+  margin-block-start: var(--k-space-5);
+  padding-block: var(--k-space-3);
+  border-block: 1px solid var(--k-group-line);
+  font-size: var(--k-type-label);
+  line-height: 1.55;
+}
+
+.kt-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-1) var(--k-space-4);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.kt-conditions > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--k-space-1) var(--k-space-2);
+  min-inline-size: 0;
+}
+
+.kt-conditions dt {
+  color: var(--k-muted);
+}
+
+.kt-conditions dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.kt-count {
+  margin: 0;
+  color: var(--k-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kt-results,
+.kt-entries {
+  min-inline-size: 0;
+}
+
+.kt-entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kt-entries > li + li {
+  border-block-start: 1px solid var(--k-group-line);
+}
+
+.kt-entries .k-list-row {
+  padding-block: var(--k-space-3);
+}
+
+.kt-amount {
+  color: var(--k-ink);
+  font-size: var(--k-type-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.kt-amount[data-kind='incoming'] {
+  color: var(--k-success);
+}
+
+.kt-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--k-space-3);
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+.kt-empty p {
+  margin: 0;
+  color: var(--k-muted);
+  font-size: var(--k-type-body);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.kt-notes {
+  background: var(--k-accent-soft);
+}
+
+.kt-pattern-link {
+  margin-block-start: var(--k-space-4);
+}
+
+.kt-notes dl {
+  display: grid;
+  margin: var(--k-space-2) 0 0;
+}
+
+.kt-note {
+  padding-block: var(--k-space-3);
+}
+
+.kt-note + .kt-note {
+  border-block-start: 1px solid var(--k-group-line);
+}
+
+.kt-note:last-child {
+  padding-block-end: 0;
+}
+
+.kt-note dt {
+  color: var(--k-ink);
+  font-size: var(--k-type-label);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.kt-note dd {
+  margin: var(--k-space-1) 0 0;
+  color: var(--k-muted);
+  font-size: var(--k-type-label);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.kt-sheet-options {
+  container: transaction-options / inline-size;
+  display: grid;
+  gap: var(--k-space-5);
+  min-inline-size: 0;
+}
+
+@container transaction-options (max-width: 22rem) {
+  .kt-month-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (forced-colors: active) {
+  .kt-work,
+  .kt-notes {
+    border-color: CanvasText;
+  }
+}

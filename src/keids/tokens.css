@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light;
+
+  --k-brand: #212225;
+  --k-canvas: #f7f5f0;
+  --k-surface: #ffffff;
+  --k-subtle: #f1efe9;
+  --k-control-surface: #f1f0eb;
+  --k-field-surface: #ffffff;
+  --k-ink: #27282c;
+  --k-muted: #56575d;
+  --k-line: #dedcd3;
+  --k-group-line: #d7d5d2;
+  --k-control-line: #77787f;
+  --k-accent: var(--k-brand);
+  --k-on-accent: #ffffff;
+  --k-accent-soft: #ececef;
+  --k-focus: #4b4e58;
+  --k-danger: #9b3e37;
+  --k-danger-soft: #f9ebe8;
+  --k-success: #306046;
+  --k-success-soft: #e8f1e9;
+  --k-toast-surface: #303136;
+  --k-on-toast: #f6f6f7;
+
+  --k-font: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --k-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --k-type-display: 3.5rem;
+  --k-type-title: 2.5rem;
+  --k-type-heading: 1.5rem;
+  --k-type-body: 1rem;
+  --k-type-label: 0.875rem;
+  --k-type-caption: 0.8125rem;
+
+  --k-space-1: 4px;
+  --k-space-2: 8px;
+  --k-space-3: 12px;
+  --k-space-4: 16px;
+  --k-space-5: 20px;
+  --k-space-6: 24px;
+  --k-space-8: 32px;
+
+  --k-radius-sm: 8px;
+  --k-radius-md: 12px;
+  --k-radius-lg: 16px;
+
+  --k-control-sm: 36px;
+  --k-control-md: 44px;
+  --k-control-lg: 48px;
+  --k-transition: 140ms ease-out;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --k-canvas: #1b1c1f;
+  --k-surface: #25262a;
+  --k-subtle: #2f3035;
+  --k-control-surface: #36373d;
+  --k-field-surface: #202125;
+  --k-ink: #eeeff1;
+  --k-muted: #c0c1c7;
+  --k-line: #41434a;
+  --k-group-line: #505158;
+  --k-control-line: #8f9098;
+  --k-accent: #d6d7db;
+  --k-on-accent: var(--k-brand);
+  --k-accent-soft: #383a42;
+  --k-focus: #c5c7d0;
+  --k-danger: #ffb4a8;
+  --k-danger-soft: #442e2b;
+  --k-success: #a8dab8;
+  --k-success-soft: #2c4234;
+  --k-toast-surface: #38393e;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --k-muted: var(--k-ink);
+    --k-line: #6d6e73;
+    --k-control-line: #404148;
+    --k-focus: #25272f;
+  }
+
+  html[data-theme='dark'] {
+    --k-muted: var(--k-ink);
+    --k-line: #a8a9b1;
+    --k-control-line: #d0d1d6;
+    --k-focus: #f0f1f5;
+  }
+
+  :root,
+  html[data-theme='dark'] {
+    --k-group-line: var(--k-line);
+  }
+}

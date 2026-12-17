@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "jsx": "react-jsx",
+    "rootDir": "src",
+    "outDir": "dist-lib"
+  },
+  "include": ["src/keids", "src/dom"]
+}

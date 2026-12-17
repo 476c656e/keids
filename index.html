@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#212225" />
+    <meta name="description" content="KEIDS의 색, 타이포그래피, 인터랙션과 TypeScript 컴포넌트를 살펴보는 디자인 가이드." />
+    <title>개요 · KEIDS Design System</title>
+    <script>
+      (() => {
+        let stored;
+        try { stored = localStorage.getItem('keids.theme'); } catch {}
+        document.documentElement.dataset.theme = stored === 'dark' || stored === 'light'
+          ? stored : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      })();
+    </script>
+    <style>
+      body:has(.guide-launch) { background: var(--k-canvas, #f7f5f0); }
+      html[data-theme="dark"] body:has(.guide-launch) { background: var(--k-canvas, #1b1c1f); }
+      .guide-launch { --launch-surface: #fff; --launch-ink: #27282c; --launch-action: #212225; --launch-on: #fff; box-sizing: border-box; max-width: 38rem; margin: 12vh auto; padding: 24px; border-radius: 16px; background: var(--k-surface, var(--launch-surface)); color: var(--k-ink, var(--launch-ink)); font: 1rem/1.7 system-ui,sans-serif; }
+      html[data-theme="dark"] .guide-launch { --launch-surface: #25262a; --launch-ink: #eeeff1; --launch-action: #d6d7db; --launch-on: #212225; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) body:has(.guide-launch) { background: #1b1c1f; }
+        html:not([data-theme]) .guide-launch { --launch-surface: #25262a; --launch-ink: #eeeff1; --launch-action: #d6d7db; --launch-on: #212225; }
+      }
+      .guide-launch h1 { margin: 0; color: var(--k-accent, var(--launch-action)); letter-spacing: -.045em; }
+      .guide-launch a { display: inline-block; padding: .55rem 1rem; border-radius: 8px; background: var(--k-accent, var(--launch-action)); color: var(--k-on-accent, var(--launch-on)); font-weight: 650; text-decoration: none; }
+      .guide-launch a:focus-visible { outline: 2px solid var(--k-focus, var(--launch-action)); outline-offset: 3px; }
+    </style>
+    <!-- guide-entry -->
+    <link rel="icon" href="./public/keids-mark.png" />
+    <link rel="stylesheet" href="./dist/assets/guide.css" />
+    <script defer src="./dist/assets/guide.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const link = document.getElementById('open-vite');
+        if (link) link.href = 'http://127.0.0.1:5173/' + location.search + location.hash;
+      });
+    </script>
+    <!-- /guide-entry -->
+  </head>
+  <body>
+    <div id="root">
+      <main class="guide-launch">
+        <h1>KEIDS Design System</h1>
+        <p>개발 화면은 프로젝트 폴더에서 <code>npm run dev</code>로 실행하세요. <code>npm run build</code>로 만든 가이드는 이 파일을 열 때 자동으로 표시됩니다.</p>
+        <a id="open-vite" href="http://127.0.0.1:5173/">Vite 가이드 열기</a>
+        <noscript><p>컴포넌트를 조작하려면 브라우저의 JavaScript를 켜세요.</p></noscript>
+      </main>
+    </div>
+  </body>
+</html>
