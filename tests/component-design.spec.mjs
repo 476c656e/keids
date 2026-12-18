@@ -49,7 +49,7 @@ test('component examples switch between the public browser module and the local 
 
   for (const [id, name] of Object.entries(components)) {
     await page.goto(`${componentBase}/${id}`);
-    await expect(example.getByRole('radio', { name: 'GitHub Pages' })).toBeChecked();
+    await expect(example.getByRole('radio', { name: '공개 URL' })).toBeChecked();
     await expect(types).toHaveAttribute('href', base + 'keids.d.ts');
     await expect(example.getByText(`<link rel="stylesheet" href="${base}styles.css">`, { exact: true })).toBeVisible();
     await expect(source).toContainText(`create${name}`);
@@ -65,7 +65,7 @@ test('component examples switch between the public browser module and the local 
     await expect(source).toContainText("from 'keids/dom'");
     await expect(source).not.toContainText(base);
     await expect(example.locator('pre code:visible')).toHaveCount(1);
-    await example.getByRole('radio', { name: 'GitHub Pages' }).check();
+    await example.getByRole('radio', { name: '공개 URL' }).check();
     await expect(source).toHaveText(remoteCode);
   }
 });
@@ -85,7 +85,7 @@ test('the detail preview density and copy use the current VitePress example', as
 
   const example = page.getByRole('region', { name: '코드 예제' });
   const source = example.locator('pre[aria-label="TypeScript 예제 코드"]');
-  for (const mode of ['GitHub Pages', '로컬 패키지']) {
+  for (const mode of ['공개 URL', '로컬 패키지']) {
     await example.getByRole('radio', { name: mode }).check();
     await example.getByRole('button', { name: '코드 복사' }).click();
     await expect(example.getByRole('button', { name: '복사 완료' })).toBeFocused();

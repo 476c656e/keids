@@ -4,7 +4,7 @@ KEIDS는 `#212225`를 기준색으로 쓰는 한국어 웹 디자인 시스템�
 
 ## 로컬에서 실행하기
 
-Node.js 22.12 이상에서 프로젝트 루트의 다음 명령을 실행합니다.
+Node.js 22.19 이상에서 프로젝트 루트의 다음 명령을 실행합니다.
 
 ~~~sh
 npm ci
@@ -29,7 +29,7 @@ npm run dev
 
 ## 다른 TypeScript + Vite 앱에서 사용
 
-### GitHub Pages에서 공개 버전 불러오기
+### 공개 URL로 불러오기
 
 외부 앱이 실행될 때 KEIDS의 CSS와 DOM 모듈을 불러옵니다. 처음 연결한 뒤에는 같은 `/v1/` 주소에 배포한 디자인과 호환되는 동작 변경을 앱 재빌드 없이 받을 수 있습니다.
 
@@ -40,7 +40,7 @@ npm run dev
    ~~~
 
 2. [타입 선언 파일](https://design.keikei.dev/v1/keids.d.ts)을 앱의 `src/keids.d.ts`로 저장합니다. 이 파일이 앱의 TypeScript 검사 대상에 포함되어야 합니다.
-3. `src/main.ts`에서 필요한 컴포넌트를 가져옵니다. 각 컴포넌트의 **코드 예제 → GitHub Pages**에서 전체 사용 예제를 복사할 수 있습니다. [버튼 예제](https://design.keikei.dev/design-system/components/button)
+3. `src/main.ts`에서 필요한 컴포넌트를 가져옵니다. 각 컴포넌트의 **코드 예제 → 공개 URL**에서 전체 사용 예제를 복사할 수 있습니다. [버튼 예제](https://design.keikei.dev/design-system/components/button)
 
    ~~~ts
    import { createButton } from 'https://design.keikei.dev/v1/dom.js';
@@ -81,6 +81,17 @@ document.body.append(row);
 
 여러 설정을 모은 폼에는 `data-k-density="compact"`를 지정할 수 있습니다. 뷰포트가 48rem 이상이고 기본 포인터가 정밀하며 호버를 지원하면 기본 버튼과 입력 필드의 최소 높이는 36px입니다. 터치 환경에서는 44px입니다. [프로필 예제](https://design.keikei.dev/examples/profile)
 
+## Cloudflare Pages에 직접 배포
+
+`main`에 push해도 자동으로 배포되지 않습니다. 최초 프로젝트 생성과 `design.keikei.dev` 연결은 [직접 배포 가이드](https://github.com/476c656e/keids/blob/main/docs/engineering/infrastructure/cloudflare-pages.md)를 따릅니다.
+
+~~~sh
+npx wrangler login --scopes account:read user:read zone:read pages:write
+npm run deploy
+~~~
+
+`npm run deploy`는 현재 작업 디렉터리의 소스를 빌드하고 `dist/`를 `keids` 프로젝트의 프로덕션 브랜치(`main`)에 업로드합니다. 미커밋 변경도 포함되므로 배포할 내용을 먼저 확인합니다. 로컬에서 Pages의 헤더와 리디렉션을 확인하려면 빌드 후 `npm run preview:pages`를 실행합니다.
+
 ## 빌드와 검사
 
 ~~~sh
@@ -89,7 +100,6 @@ npm test
 npm run preview -- --port 4186
 ~~~
 
-- `main`에 push해도 사이트와 `/v1/`은 자동으로 갱신되지 않습니다. GitHub Pages는 마지막 배포본을 제공합니다. [공개 상태와 로컬 빌드](https://github.com/476c656e/keids/blob/main/docs/engineering/infrastructure/github-pages.md)
 - `npm run build`는 `dist/`에 정적 문서와 라이선스를, `dist/v1/`에 외부 앱용 `styles.css`, `dom.js`, `keids.d.ts`를 만듭니다. `npm pack`은 라이브러리용 `dist-lib/`와 패키지 메타데이터, README, 라이선스를 포함합니다.
 - 브라우저 검사는 설치된 Chrome 또는 Playwright Chromium을 사용합니다. Chromium 설치 명령은 `npx playwright install chromium`입니다. 별도 실행 파일은 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`로 지정합니다.
 - 테스트 서버는 루프백 포트 4197을 사용합니다. 기존 해시 링크와 `/docs/` 주소의 이동, 키보드, 검색, 테마, 입력 오류와 저장을 확인합니다. 프로필은 카드 너비에 따른 행 정렬, 정밀 포인터·터치별 컨트롤 크기와 스위치 클릭 영역을 검사합니다. 개요·프로필의 라이트와 다크 화면에는 axe 검사를 실행합니다.

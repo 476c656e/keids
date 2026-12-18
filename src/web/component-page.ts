@@ -57,7 +57,7 @@ export function renderCodeExample(code: string, signal: AbortSignal): HTMLElemen
 
   const distribution = createSegmentedControl<'pages' | 'local'>({
     label: '사용 방식',
-    items: [{ value: 'pages', label: 'GitHub Pages' }, { value: 'local', label: '로컬 패키지' }],
+    items: [{ value: 'pages', label: '공개 URL' }, { value: 'local', label: '로컬 패키지' }],
     value: 'pages',
     onChange(mode) {
       if (signal.aborted) return;

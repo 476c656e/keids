@@ -31,7 +31,7 @@ export const legacyHashRedirect = `(() => {
   addEventListener('hashchange', redirect);
 })();`;
 
-// GitHub Pages serves static files, so old /docs/ bookmarks need a small redirect.
+// Keep old /docs/ bookmarks working on static hosts and in local previews.
 export const legacyPaths: Pick<UserConfig, 'vite' | 'buildEnd'> = {
   vite: {
     plugins: [{

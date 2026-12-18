@@ -1,8 +1,12 @@
 # KEIDS 변경 이력
 
+## Cloudflare Pages 직접 배포
+
+문서와 `/v1/` 파일을 한 번에 올리는 `npm run deploy`를 추가했습니다. 공개 주소는 `design.keikei.dev`를 유지합니다. 컴포넌트 코드 예제에서는 **공개 URL**을 선택합니다. [직접 배포 가이드](../../engineering/infrastructure/cloudflare-pages.md)
+
 ## GitHub Actions 자동 배포 종료
 
-`main`에 push할 때 실행되던 배포 워크플로를 제거했습니다. 기존 도메인의 문서와 `/v1/`은 마지막 배포본을 유지합니다. 로컬 빌드에 `dist/LICENSE.txt`를 포함했습니다. [Pages 공개 상태](../../engineering/infrastructure/github-pages.md)
+`main`에 push할 때 실행되던 배포 워크플로를 제거하고 로컬 빌드에 `dist/LICENSE.txt`를 포함했습니다.
 
 ## 문서 사이트 통합
 

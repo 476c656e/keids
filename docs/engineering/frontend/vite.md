@@ -22,7 +22,7 @@ const button = createButton({
 document.querySelector('#app')?.append(button);
 ```
 
-컴포넌트 상세의 **코드 예제 → GitHub Pages**에서 해당 컴포넌트의 URL 가져오기 예제를 복사할 수 있습니다. 패키지 사용 앱에서 스타일만 이 경로로 받고 싶으면 기존 `import 'keids/styles.css'`를 위 링크로 교체합니다. [버튼 사용 예제](../../design-system/components/button.md)
+컴포넌트 상세의 **코드 예제 → 공개 URL**에서 해당 컴포넌트의 URL 가져오기 예제를 복사할 수 있습니다. 패키지 사용 앱에서 스타일만 이 경로로 받고 싶으면 기존 `import 'keids/styles.css'`를 위 링크로 교체합니다. [버튼 사용 예제](../../design-system/components/button.md)
 
 ## 타입과 캐시 확인하기
 

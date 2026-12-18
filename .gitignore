@@ -5,4 +5,11 @@ docs/.vitepress/cache/
 docs/.vitepress/.temp/
 test-results/
 playwright-report/
+.wrangler/
+/keids-pages.zip
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
 .DS_Store

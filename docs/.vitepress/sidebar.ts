@@ -9,7 +9,7 @@ const sections = [
   { name: 'design-system/components', text: '컴포넌트', first: ['index', ...componentIds] },
   { name: 'examples', text: '예제', first: ['profile'] },
   { name: 'lab', text: '실험실', first: ['transactions'] },
-  { name: 'engineering', text: '엔지니어링', first: ['vite', 'http-caching', 'ownership', 'github-pages'] },
+  { name: 'engineering', text: '엔지니어링', first: ['vite', 'http-caching', 'ownership', 'cloudflare-pages'] },
   { name: 'projects', text: '프로젝트', first: ['architecture', 'changelog'] },
 ];
 

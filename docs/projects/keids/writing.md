@@ -50,4 +50,4 @@
 1. `npm run dev`를 실행하고 루트에서 본문과 링크를 확인합니다. 파일을 새로 만들거나 제목을 바꾼 뒤에는 개발 서버를 다시 시작해 메뉴에 반영합니다.
 2. `npm run build`로 링크와 정적 출력물을 검사합니다. `npm run preview`에서 문서 주소로 바로 들어가 새로고침해 봅니다.
 
-`main`에 push해도 공개 문서는 자동으로 갱신되지 않습니다. [Pages 공개 상태](../../engineering/infrastructure/github-pages.md)
+`main`에 push해도 공개 문서는 자동으로 갱신되지 않습니다. 게시할 때는 `npm run deploy`를 실행합니다. [Cloudflare Pages 직접 배포](../../engineering/infrastructure/cloudflare-pages.md)

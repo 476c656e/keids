@@ -13,7 +13,7 @@
 
 ## 현재 공개본의 응답 확인하기
 
-KEIDS의 `main` push 자동 배포는 종료됐습니다. 공개 URL은 마지막 배포본을 제공합니다. 현재 소스로 빌드한 `dist/`는 `npm run preview`에서 확인합니다.
+Cloudflare Pages에서는 `docs/public/_headers`가 `/v1/*`에 `Cache-Control: public, no-cache`를 설정합니다. 브라우저는 파일을 저장할 수 있고, 다시 사용할 때 서버에 변경 여부를 확인합니다. `npm run build` 후 `npm run preview:pages`로 이 규칙을 로컬에서 확인할 수 있습니다.
 
 ```sh
 curl -sSI https://design.keikei.dev/v1/styles.css
@@ -28,4 +28,4 @@ curl -sS -D - -o /dev/null \
   https://design.keikei.dev/v1/dom.js
 ```
 
-`304 Not Modified`라면 클라이언트가 보관한 본문을 다시 사용한다는 뜻입니다. `200 OK`라면 본문을 받아 어떤 버전인지 확인합니다. 캐시 사용 안 함을 켰을 때 공개 응답이 달라지는지 확인하고, 진입점과 원격 CSS의 응답을 차례로 비교합니다. 다음 호스팅 방식이 정해지면 파일별 캐시 정책과 실제 응답을 함께 확인합니다. [KEIDS의 Pages 공개 상태](../infrastructure/github-pages.md)
+`304 Not Modified`라면 클라이언트가 보관한 본문을 다시 사용한다는 뜻입니다. `200 OK`라면 본문을 받아 어떤 버전인지 확인합니다. 변경이 보이지 않으면 마지막으로 업로드한 버전과 공개 도메인의 응답을 비교합니다. [Cloudflare Pages 직접 배포](../infrastructure/cloudflare-pages.md)

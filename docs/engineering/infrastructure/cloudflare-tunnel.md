@@ -1,6 +1,6 @@
 # Cloudflare Tunnel로 가이드 미리보기 공유하기
 
-동료가 다른 기기에서 배포 전 문서를 확인해야 할 때 로컬 미리보기를 잠시 공유할 수 있습니다. `cloudflared`는 원본 서버 쪽에서 Cloudflare에 연결합니다. 미리보기를 공유해도 GitHub Pages의 공개본은 그대로 유지됩니다. [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) · [KEIDS의 Pages 공개 상태](github-pages.md)
+동료가 다른 기기에서 배포 전 문서를 확인해야 할 때 로컬 미리보기를 잠시 공유할 수 있습니다. `cloudflared`는 원본 서버 쪽에서 Cloudflare에 연결합니다. 미리보기를 공유해도 `design.keikei.dev`의 공개본은 그대로 유지됩니다. [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) · [Cloudflare Pages 직접 배포](cloudflare-pages.md)
 
 ## 빌드한 화면만 임시 공유하기
 

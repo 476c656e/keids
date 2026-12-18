@@ -59,6 +59,16 @@ test('the static site contains a single app, working compatibility links and rea
   const home = await readFile(join(output, 'index.html'), 'utf8');
   expect(home).toContain('KEIDS Docs');
   expect(home).toContain('docs-cover');
+  for (const rule of ['_headers', '_redirects']) {
+    expect(await readFile(join(output, rule), 'utf8')).toBe(await readFile(join('docs/public', rule), 'utf8'));
+  }
+  const redirects = (await readFile(join(output, '_redirects'), 'utf8')).trim().split('\n');
+  for (const base of ['', '/docs']) {
+    for (const suffix of ['', '.html', '/']) {
+      expect(redirects).toContain(`${base}/engineering/infrastructure/github-pages${suffix} /engineering/infrastructure/cloudflare-pages 301`);
+    }
+  }
+  expect(home).toContain('/engineering/infrastructure/cloudflare-pages');
   expect(await readdir(join(output, 'assets'))).not.toContain('guide.js');
   const redirect = await readFile(join(output, 'docs', 'index.html'), 'utf8');
   expect(redirect).toContain('location.replace');
