@@ -59,16 +59,13 @@ test('the static site contains a single app, working compatibility links and rea
   const home = await readFile(join(output, 'index.html'), 'utf8');
   expect(home).toContain('KEIDS Docs');
   expect(home).toContain('docs-cover');
-  for (const rule of ['_headers', '_redirects']) {
-    expect(await readFile(join(output, rule), 'utf8')).toBe(await readFile(join('docs/public', rule), 'utf8'));
-  }
-  const redirects = (await readFile(join(output, '_redirects'), 'utf8')).trim().split('\n');
-  for (const base of ['', '/docs']) {
-    for (const suffix of ['', '.html', '/']) {
-      expect(redirects).toContain(`${base}/engineering/infrastructure/github-pages${suffix} /engineering/infrastructure/cloudflare-pages 301`);
-    }
-  }
-  expect(home).toContain('/engineering/infrastructure/cloudflare-pages');
+  const headers = await readFile(join(output, '_headers'), 'utf8');
+  expect(headers).toBe(await readFile('docs/public/_headers', 'utf8'));
+  const publicFiles = headers.split(/\r?\n\r?\n/).find(rule => rule.startsWith('/v1/*'));
+  expect(publicFiles).toContain('Access-Control-Allow-Origin: *');
+  expect(publicFiles).toContain('Cache-Control: public, no-cache');
+  const deployGuide = 'engineering/infrastructure/cloudflare-pages';
+  expect(home).toContain(`href="/${deployGuide}"`);
   expect(await readdir(join(output, 'assets'))).not.toContain('guide.js');
   const redirect = await readFile(join(output, 'docs', 'index.html'), 'utf8');
   expect(redirect).toContain('location.replace');
@@ -81,6 +78,13 @@ test('the static site contains a single app, working compatibility links and rea
   });
   try {
     const url = server.resolvedUrls.local[0];
+    await page.goto(url + 'docs/' + deployGuide);
+    await expect(page).toHaveURL(url + deployGuide);
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 1 })).toContainText('Cloudflare Pages');
+    await expect(main.getByRole('link', { name: 'design.keikei.dev', exact: true })).toHaveAttribute('href', 'https://design.keikei.dev/');
+    await expect(main.getByRole('link', { name: 'keids.pages.dev', exact: true })).toHaveAttribute('href', 'https://keids.pages.dev/');
+    await expect(main).toContainText('npm run deploy');
     await page.goto(url + 'docs/design-system/components/button?source=test#button');
     await expect(page).toHaveURL(url + 'design-system/components/button?source=test#button');
     await expect(page.getByRole('group', { name: '버튼 미리보기' })).toBeVisible();

@@ -1,6 +1,6 @@
 # KEIDS · Kei Design System
 
-KEIDS는 `#212225`를 기준색으로 쓰는 한국어 웹 디자인 시스템입니다. VitePress 사이트에서 컴포넌트를 직접 조작하고 사용 코드, 설계 원칙, 기술 노트를 함께 확인할 수 있습니다. [KEIDS Docs](https://design.keikei.dev/) · [컴포넌트 카탈로그](https://design.keikei.dev/design-system/components/) · [문서 작성법](https://github.com/476c656e/keids/blob/main/docs/projects/keids/writing.md)
+KEIDS는 `#212225`를 기준색으로 쓰는 한국어 웹 디자인 시스템입니다. VitePress 사이트에서 컴포넌트를 직접 조작하고 사용 코드, 설계 원칙, 기술 노트를 함께 확인할 수 있습니다. [KEIDS Docs](https://design.keikei.dev/) · [컴포넌트 카탈로그](https://design.keikei.dev/design-system/components/) · [문서 작성법](https://design.keikei.dev/projects/keids/writing)
 
 ## 로컬에서 실행하기
 
@@ -25,7 +25,7 @@ npm run dev
 - `docs/examples/`와 `docs/lab/`에는 실제 화면에서 동작을 확인하는 예제를 둡니다.
 - `docs/public/images/`에는 문서 이미지를 보관합니다. 미리보기는 Markdown에 `<ComponentPreview name="button" />`을 넣어 기존 DOM 예제를 사용합니다.
 
-`npm run docs:build`와 `npm run build`는 모두 문서와 브라우저 라이브러리를 함께 빌드합니다. [작성 예제와 검증 방법](https://github.com/476c656e/keids/blob/main/docs/projects/keids/writing.md)
+`npm run docs:build`와 `npm run build`는 모두 문서와 브라우저 라이브러리를 함께 빌드합니다. [작성 예제와 검증 방법](https://design.keikei.dev/projects/keids/writing)
 
 ## 다른 TypeScript + Vite 앱에서 사용
 
@@ -51,7 +51,7 @@ npm run dev
 
 기존 패키지 앱에서 **디자인만** 자동으로 받으려면 `import 'keids/styles.css'`를 1번의 링크로 교체합니다. 이 경우 컴포넌트 코드와 타입은 설치한 패키지를 사용합니다. 동일한 스타일을 두 번 불러오면 나중에 적용된 규칙이 앞선 규칙을 덮어쓸 수 있습니다.
 
-브라우저는 다음 방문이나 새로고침 때 원격 파일을 요청하고, 캐시가 유효하면 이전 버전을 잠시 재사용할 수 있습니다. 열린 화면에는 새로고침 후 반영됩니다. 새 API를 사용하려면 타입 선언도 새로 받고 앱 코드를 빌드합니다.
+브라우저는 다음 방문이나 새로고침 때 `/v1/` 파일의 변경 여부를 서버에 확인합니다. 이미 열린 화면은 새로고침하면 갱신됩니다. 새 API를 사용하려면 타입 선언도 새로 받고 앱 코드를 빌드합니다.
 
 ### 로컬 패키지로 설치하기
 
@@ -83,14 +83,15 @@ document.body.append(row);
 
 ## Cloudflare Pages에 직접 배포
 
-`main`에 push해도 자동으로 배포되지 않습니다. 최초 프로젝트 생성과 `design.keikei.dev` 연결은 [직접 배포 가이드](https://github.com/476c656e/keids/blob/main/docs/engineering/infrastructure/cloudflare-pages.md)를 따릅니다.
+문서와 `/v1/` 파일은 Cloudflare Pages의 `keids` 프로젝트에서 함께 제공합니다. [design.keikei.dev](https://design.keikei.dev/)와 [keids.pages.dev](https://keids.pages.dev/)는 같은 배포본을 가리킵니다. `main`에 push해도 자동 배포되지 않습니다.
+
+처음 사용하는 컴퓨터에서는 `npm ci` 후 Wrangler에 로그인합니다.
 
 ~~~sh
 npx wrangler login --scopes account:read user:read zone:read pages:write
-npm run deploy
 ~~~
 
-`npm run deploy`는 현재 작업 디렉터리의 소스를 빌드하고 `dist/`를 `keids` 프로젝트의 프로덕션 브랜치(`main`)에 업로드합니다. 미커밋 변경도 포함되므로 배포할 내용을 먼저 확인합니다. 로컬에서 Pages의 헤더와 리디렉션을 확인하려면 빌드 후 `npm run preview:pages`를 실행합니다.
+`npm run build` 후 `npm run preview:pages`로 Cloudflare Pages의 응답 헤더와 문서 경로를 확인합니다. 게시할 때는 **`npm run deploy`**를 실행합니다. 이 명령은 커밋하지 않은 변경까지 포함해 다시 빌드한 뒤 `wrangler.jsonc`에 지정한 `dist/`를 프로덕션 브랜치 `main`에 업로드합니다. [배포 및 확인 방법](https://design.keikei.dev/engineering/infrastructure/cloudflare-pages)
 
 ## 빌드와 검사
 

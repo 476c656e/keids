@@ -1,10 +1,17 @@
 # Cloudflare Pages에 직접 배포하기
 
-KEIDS의 공개 주소는 [design.keikei.dev](https://design.keikei.dev/)입니다. 문서와 외부 앱용 `/v1/`을 한 번에 배포합니다. GitHub에 코드를 push해도 배포는 시작되지 않습니다.
+KEIDS는 Cloudflare Pages의 **Direct Upload**로 문서와 외부 앱용 `/v1/` 파일을 함께 게시합니다. `main`에 push해도 사이트는 바뀌지 않습니다. 공개할 때 프로젝트 루트에서 `npm run deploy`를 실행합니다.
 
-## 처음 설정할 때
+| 항목 | 현재 설정 |
+| --- | --- |
+| 공개 주소 | [design.keikei.dev](https://design.keikei.dev/) |
+| 프로젝트 기본 주소 | [keids.pages.dev](https://keids.pages.dev/) |
+| 프로젝트와 빌드 경로 | `wrangler.jsonc`의 `name`은 `keids`, `pages_build_output_dir`은 `./dist` |
+| 프로덕션 브랜치 | `package.json`의 `deploy` 명령에서 `--branch=main`으로 지정 |
 
-Node.js 22.19 이상에서 프로젝트 루트로 이동합니다. Wrangler가 설치되면 `keikei.dev`를 관리하는 계정으로 로그인합니다.
+## 처음 사용하는 컴퓨터에서 로그인하기
+
+Node.js 22.19 이상에서 의존성을 설치합니다. 브라우저가 열리면 `keikei.dev`를 관리하는 Cloudflare 계정으로 로그인합니다.
 
 ```sh
 npm ci
@@ -12,30 +19,37 @@ npx wrangler login --scopes account:read user:read zone:read pages:write
 npx wrangler pages project list
 ```
 
-목록에 KEIDS용 프로젝트가 없을 때만 `npx wrangler pages project create keids --production-branch=main`으로 생성합니다. 같은 이름의 프로젝트가 있다면 용도와 계정을 먼저 확인합니다. [Cloudflare Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
+목록에서 `keids`와 연결된 두 도메인을 확인합니다. 프로젝트가 보이지 않으면 `npx wrangler whoami`로 계정을 확인하고 Pages 접근 권한을 점검합니다. [Cloudflare Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
 
-## 확인하고 배포하기
+## 로컬에서 확인하기
 
-1. `npm run build`로 정적 파일을 만들고 `npm run preview:pages`로 로컬에서 확인합니다. 문서의 하위 주소를 직접 열고 `/v1/dom.js`와 `/v1/styles.css`의 응답도 확인합니다.
-2. `npm run deploy`를 실행합니다. 이 명령은 **현재 작업 디렉터리**를 다시 빌드하고 `dist/`를 `keids` 프로젝트의 프로덕션 브랜치 `main`에 직접 올립니다. 커밋하지 않은 변경도 포함됩니다.
-3. Wrangler가 출력한 배포 URL에서 문서 홈, [버튼 예제](../../design-system/components/button.md), [거래내역](../../lab/transactions.md)을 확인합니다. 도메인을 연결한 뒤에는 `design.keikei.dev`에서도 같은 내용을 확인합니다.
+```sh
+npm run build
+npm run preview:pages
+```
+
+Wrangler가 출력한 로컬 주소에서 하위 문서로 바로 접속한 뒤 새로고침합니다. `docs/public/_headers`는 빌드할 때 `dist/_headers`로 복사됩니다. 브라우저 개발자 도구의 네트워크 탭에서 `/v1/` 응답을 확인합니다.
 
 | 경로 | 확인할 내용 |
 | --- | --- |
 | `/`, `/design-system/components/` | 문서와 컴포넌트 카탈로그가 로드됩니다. |
-| `/v1/styles.css`, `/v1/dom.js`, `/v1/keids.d.ts` | 다른 출처의 앱에서 읽을 수 있고 다시 사용할 때 캐시를 재검증합니다. |
-| `/engineering/infrastructure/github-pages` | 이 문서로 이동합니다. |
+| `/engineering/infrastructure/cloudflare-pages` | 이 문서를 직접 열 수 있습니다. |
+| `/v1/styles.css`, `/v1/dom.js`, `/v1/keids.d.ts` | `Access-Control-Allow-Origin: *`와 `Cache-Control: public, no-cache`가 적용됩니다. |
 
-`docs/public/_headers`와 `docs/public/_redirects`는 빌드 시 `dist/` 루트로 복사됩니다. [응답 헤더](https://developers.cloudflare.com/pages/configuration/headers/) · [HTTP 캐시 확인하기](../backend/http-caching.md)
+## 프로덕션에 배포하기
 
-대시보드에서 직접 올릴 수도 있습니다. `npm run build` 직후 `dist/` 안의 파일을 압축해 ZIP 최상위에 `index.html`, `_headers`, `_redirects`, `v1/`이 있는지 확인합니다. 같은 Direct Upload 프로젝트에서 프로덕션 배포를 선택하고 ZIP을 업로드합니다.
+**커밋하지 않은 변경도 게시됩니다.** 아래 명령은 현재 작업 디렉터리를 다시 빌드하고, 빌드가 성공하면 `dist/`를 업로드합니다. `--branch=main`은 배포 대상을 지정합니다. 로컬에서 체크아웃한 브랜치는 바뀌지 않습니다.
 
-## 기존 도메인을 처음 연결할 때
+```sh
+npm run deploy
+```
 
-먼저 프로젝트의 기본 `*.pages.dev` 주소에서 프로덕션 배포본을 확인합니다. 배포마다 달라지는 미리보기 주소는 DNS에 사용하지 않습니다.
+Wrangler가 출력한 배포 URL과 `design.keikei.dev`에서 [버튼 예제](../../design-system/components/button.md)와 [거래내역](../../lab/transactions.md)을 확인합니다. 두 주소에서 보이는 내용이 다르면 [HTTP 캐시와 재검증](../backend/http-caching.md)을 참고합니다.
 
-1. Cloudflare의 **Workers & Pages → keids → Custom domains**에서 **Set up a custom domain**을 선택하고 `design.keikei.dev`를 등록합니다.
-2. 기존 `design` CNAME을 프로젝트의 기본 `*.pages.dev` 주소로 교체하는 내용을 확인합니다. 대시보드가 제안한 변경을 승인하면 같은 이름으로 레코드를 추가할 필요가 없습니다. 도메인 등록 전에 DNS만 변경하면 연결이 실패할 수 있습니다.
-3. 도메인이 **Active**가 되면 HTTPS와 `/v1/` 파일을 확인합니다. 이 과정이 끝날 때까지 기존 사이트를 유지합니다. 이후 같은 프로젝트에 배포할 때는 DNS를 다시 변경할 필요가 없습니다.
+대시보드에서 직접 업로드할 때는 `npm run build` 직후 `dist/`의 **내용물**을 압축합니다. ZIP 최상위에 `index.html`, `_headers`, `v1/`이 있어야 합니다. `keids` 프로젝트의 프로덕션 배포를 선택하고 ZIP을 업로드합니다.
+
+## 도메인 확인하기
+
+`design.keikei.dev`는 이미 연결되어 있습니다. 일반 배포에서는 DNS를 그대로 둡니다. 기본 주소만 열릴 경우 Cloudflare의 **Workers & Pages → keids → Custom domains**에서 `design.keikei.dev`가 **Active**인지, `design` CNAME이 `keids.pages.dev`를 가리키는지 확인합니다.
 
 [Cloudflare Pages 도메인 연결](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Vite 앱 연동](../frontend/vite.md)

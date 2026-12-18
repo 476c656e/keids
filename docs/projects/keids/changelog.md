@@ -2,11 +2,11 @@
 
 ## Cloudflare Pages 직접 배포
 
-문서와 `/v1/` 파일을 한 번에 올리는 `npm run deploy`를 추가했습니다. 공개 주소는 `design.keikei.dev`를 유지합니다. 컴포넌트 코드 예제에서는 **공개 URL**을 선택합니다. [직접 배포 가이드](../../engineering/infrastructure/cloudflare-pages.md)
+공개 주소 `design.keikei.dev`를 유지하면서 문서와 `/v1/` 파일을 한 번에 게시하도록 변경했습니다. [직접 배포 가이드](../../engineering/infrastructure/cloudflare-pages.md)
 
-## GitHub Actions 자동 배포 종료
-
-`main`에 push할 때 실행되던 배포 워크플로를 제거하고 로컬 빌드에 `dist/LICENSE.txt`를 포함했습니다.
+- `wrangler.jsonc`에 미리보기와 배포에서 공통으로 사용하는 프로젝트 `keids`와 출력 경로 `dist/`를 지정했습니다.
+- 빌드한 파일은 `npm run preview:pages`로 확인하고, `npm run deploy`로 다시 빌드해 게시합니다. 빌드 결과에는 `dist/LICENSE.txt`도 포함됩니다.
+- 컴포넌트 코드 예제에서 **공개 URL**을 선택하면 외부 앱에서 사용할 코드를 복사할 수 있습니다.
 
 ## 문서 사이트 통합
 
@@ -22,7 +22,7 @@ VitePress를 루트 사이트로 옮겨 문서와 실제 예제를 같은 화면
 
 - 문서에서 내부 Markdown 링크와 확장자 없는 공개 URL을 사용합니다.
 - 가이드 `/`와 문서 `/docs/`를 한 개발 주소에서 확인할 수 있게 했습니다.
-- Pages에 가이드, `/docs/`, `/v1/`을 함께 올리도록 빌드를 구성했습니다.
+- 가이드, `/docs/`, `/v1/` 파일이 하나의 정적 빌드에 포함되도록 구성했습니다.
 
 v0.2는 문서 플랫폼의 변경 번호였습니다.
 
@@ -31,6 +31,6 @@ v0.2는 문서 플랫폼의 변경 번호였습니다.
 - 흑연색 `#212225`를 기준으로 라이트·다크 색 토큰과 컴포넌트 8종을 정리했습니다.
 - 카탈로그와 상세 미리보기, 소스 복사, 프로필 설정 예제, 필터 목록 패턴과 거래내역 실험을 제공했습니다.
 - 가이드를 정적 페이지와 직접 열 수 있는 HTML 파일로 빌드하고, TypeScript DOM과 React 호환 API를 패키지로 만들었습니다.
-- GitHub Pages용 `/v1/`에 스타일, DOM 모듈, URL 가져오기용 타입을 추가하고 가이드와 브라우저 배포 주소를 `design.keikei.dev`로 통합했습니다.
+- 공개 경로 `/v1/`에 스타일, DOM 모듈, URL 가져오기용 타입을 추가하고 가이드와 브라우저 배포 주소를 `design.keikei.dev`로 통합했습니다.
 
 적용 범위와 치수는 [v0.1 설계안](KEIDS-v0.1.md), 외부 앱 연동 방법은 [Vite에서 사용하기](../../engineering/frontend/vite.md)에서 확인할 수 있습니다.
