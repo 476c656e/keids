@@ -10,6 +10,7 @@ const output = join(root, 'dist', basename(channel.pathname));
 mkdirSync(output, { recursive: true });
 
 // Keep the public license notices alongside the static site after the VitePress build.
+copyFileSync(join(root, 'LICENSE'), join(root, 'dist/LICENSE.txt'));
 const notices = [
   'lucide/LICENSE', 'vitepress/LICENSE', 'vue/LICENSE', '@vueuse/core/LICENSE',
   'minisearch/LICENSE.txt', 'mark.js/LICENSE', 'focus-trap/LICENSE', 'tabbable/LICENSE',

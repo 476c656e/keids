@@ -1,5 +1,9 @@
 # KEIDS 변경 이력
 
+## GitHub Actions 자동 배포 종료
+
+`main`에 push할 때 실행되던 배포 워크플로를 제거했습니다. 기존 도메인의 문서와 `/v1/`은 마지막 배포본을 유지합니다. 로컬 빌드에 `dist/LICENSE.txt`를 포함했습니다. [Pages 공개 상태](../../engineering/infrastructure/github-pages.md)
+
 ## 문서 사이트 통합
 
 VitePress를 루트 사이트로 옮겨 문서와 실제 예제를 같은 화면에서 제공합니다. 컴포넌트와 파운데이션의 미리보기, 프로필 설정과 거래내역은 문서 안에서 조작할 수 있습니다. 이전 `/docs/` 주소와 해시 주소는 대응하는 문서로 연결합니다.

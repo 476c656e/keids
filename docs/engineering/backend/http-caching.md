@@ -11,7 +11,9 @@
 
 호스팅을 직접 설정하는 경우 고정 URL에 `Cache-Control: no-cache`를 적용하면 캐시에 저장한 뒤 다시 쓰기 전에 검증할 수 있습니다. 같은 URL의 내용이 유지되는 해시 자산에는 `public, max-age=31536000, immutable`을 검토할 수 있습니다. `no-store`는 응답 저장 자체를 막을 때 사용합니다. 이 값들은 정책 예시이며 배포 환경에 적용된 헤더는 실제 응답에서 확인합니다. [MDN HTTP 캐시](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching)
 
-## 배포 직후 응답 확인하기
+## 현재 공개본의 응답 확인하기
+
+KEIDS의 `main` push 자동 배포는 종료됐습니다. 공개 URL은 마지막 배포본을 제공합니다. 현재 소스로 빌드한 `dist/`는 `npm run preview`에서 확인합니다.
 
 ```sh
 curl -sSI https://design.keikei.dev/v1/styles.css
@@ -26,4 +28,4 @@ curl -sS -D - -o /dev/null \
   https://design.keikei.dev/v1/dom.js
 ```
 
-`304 Not Modified`라면 클라이언트가 보관한 본문을 다시 사용한다는 뜻입니다. `200 OK`라면 본문을 받아 새 버전인지 확인합니다. 브라우저에서 캐시 사용 안 함을 켰을 때만 새 디자인이 보이면 진입점과 원격 CSS의 응답을 차례로 비교합니다. GitHub Pages에서 바꾸고 싶은 정책이 있다면 워크플로의 출력 파일과 실제 호스팅의 응답 설정을 각각 확인합니다. [KEIDS의 Pages 배포](../infrastructure/github-pages.md)
+`304 Not Modified`라면 클라이언트가 보관한 본문을 다시 사용한다는 뜻입니다. `200 OK`라면 본문을 받아 어떤 버전인지 확인합니다. 캐시 사용 안 함을 켰을 때 공개 응답이 달라지는지 확인하고, 진입점과 원격 CSS의 응답을 차례로 비교합니다. 다음 호스팅 방식이 정해지면 파일별 캐시 정책과 실제 응답을 함께 확인합니다. [KEIDS의 Pages 공개 상태](../infrastructure/github-pages.md)

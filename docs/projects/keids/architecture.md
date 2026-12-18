@@ -26,6 +26,6 @@ VitePress가 Markdown을 공개 경로의 HTML로 빌드합니다. 컴포넌트�
 
 - VitePress는 사이트를 `dist/`에 출력합니다. `npm run dev`에서 사이트를 편집하고 `npm run preview`로 완성된 빌드의 주소를 확인합니다.
 - `vite.library.config.ts`와 `tsconfig.lib.json`은 `dist-lib/`에 ESM, 타입 선언, CSS를 만듭니다. `scripts/build-browser.mjs`는 DOM 모듈과 CSS를 `dist/v1/`로 복사하고 원격 URL용 타입 선언을 생성합니다.
-- `npm run build`와 그 별칭인 `npm run docs:build`는 사이트와 라이브러리, 기존 URL용 호환 진입점을 준비합니다. Pages에 올라가는 아티팩트는 `dist/`입니다. [Vite 앱 연동](../../engineering/frontend/vite.md) · [GitHub Pages 배포](../../engineering/infrastructure/github-pages.md)
+- `npm run build`와 그 별칭인 `npm run docs:build`는 사이트와 라이브러리, 라이선스, 기존 URL용 호환 진입점을 `dist/`에 준비합니다. [Vite 앱 연동](../../engineering/frontend/vite.md) · [GitHub Pages 공개 상태](../../engineering/infrastructure/github-pages.md)
 
 동작을 바꿀 때는 예제 결과와 공개 API 설명을 함께 확인합니다. 문서를 이동할 때에는 기존 링크가 새 주소로 이어지는지 확인합니다. [v0.1 설계안](KEIDS-v0.1.md) · [변경 이력](changelog.md)
