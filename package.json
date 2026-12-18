@@ -28,8 +28,8 @@
     "docs:build": "npm run build",
     "build:lib": "vite build --config vite.library.config.ts && tsc -p tsconfig.lib.json",
     "preview": "vitepress preview docs",
-    "preview:pages": "wrangler pages dev dist --ip 127.0.0.1 --compatibility-date=2026-12-16",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name=keids --branch=main",
+    "preview:pages": "wrangler pages dev --ip 127.0.0.1",
+    "deploy": "npm run build && wrangler pages deploy --branch=main",
     "test": "playwright test"
   },
   "peerDependencies": {
